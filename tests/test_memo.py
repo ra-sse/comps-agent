@@ -44,14 +44,16 @@ def memo_for(tmp_path, inputs=INPUTS, companies=COMPANIES):
 
 def test_memo_shows_workbook_values_sources_and_checks(tmp_path):
     memo = memo_for(tmp_path)
-    assert memo.startswith("# Comparable-company valuation, 2026-11-27, 2026-11-30\n")
+    assert memo.startswith((
+        "# Comparable-company valuation, share prices as of 2026-11-27, 2026-11-30\n"
+    ))
     assert "Money is in millions" in memo
     assert "| Beta | equipment | NOK 950.0 | 3.2x | 12.0x | n/a |" in memo
     assert "| Alpha | fabless | EUR 1,234.6 | 2.0x | 8.3x | 10.0x |" in memo
     assert "| median (all) |  |  | 2.6x | 10.1x | 10.0x |" in memo
     assert "- Beta: revenue s0005; debt s0006, s0007" in memo
     assert "- Beta (check 1): debt number_not_in_quote" in memo
-    assert "All inputs verified" not in memo
+    assert "passed quote verification" not in memo
     assert len(memo.splitlines()) <= 45
 
 
@@ -59,4 +61,8 @@ def test_memo_without_flags_says_all_verified(tmp_path):
     inputs = [line for line in INPUTS if line[2] == "ok"]
     companies = [{**row, "check": 0} for row in COMPANIES]
     memo = memo_for(tmp_path, inputs, companies)
-    assert "## Checks\nAll inputs verified.\n" in memo
+    assert (
+        "## Checks\nAll extracted inputs passed quote verification: each number appears in the "
+        "quoted report text. Share prices are entered by hand; their sources are listed in "
+        "data/market.csv.\n"
+    ) in memo

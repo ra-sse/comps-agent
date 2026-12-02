@@ -68,7 +68,7 @@ def write_memo(
     dates = ", ".join(sorted({market[r["company"]]["date"] for r in companies}))
 
     lines = [
-        f"# Comparable-company valuation, {dates}",
+        f"# Comparable-company valuation, share prices as of {dates}",
         "",
         f"Money is in {UNIT_NAMES[comps['B1'].value]} of each company's reporting currency.",
         "",
@@ -87,7 +87,11 @@ def write_memo(
                   if i["company"] == r["company"] and i["status"] != "ok"]
         lines.append(f"- {r['company']} (check {r['check']}): {', '.join(issues)}")
     if not flagged:
-        lines.append("All inputs verified.")
+        lines.append(
+            "All extracted inputs passed quote verification: each number appears in the quoted "
+            "report text. Share prices are entered by hand; their sources are listed in "
+            "data/market.csv."
+        )
     lines += ["", "## Limitations", *(f"- {text}" for text in LIMITATIONS)]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(lines) + "\n")
