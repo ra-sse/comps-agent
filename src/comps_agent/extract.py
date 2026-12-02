@@ -20,6 +20,9 @@ Rules:
 - Use the latest fiscal year column. Check the column headers; some reports list the numbers \
 before the label.
 - Copy each number exactly as printed, including its sign. Never scale, convert or calculate.
+- "value" must be a plain JSON number with no thousand separators and a dot as the decimal \
+separator (the report prints 32,667.3, the value is 32667.3). The "quote" keeps the printed \
+formatting exactly as in the text.
 - "scale" comes from the statement heading: "units", "thousands" or "millions".
 - "quote" is one line copied verbatim from the text, stray spaces included. "section_id" is the \
 id of the section the quote is in.
