@@ -1,0 +1,4 @@
+company,price,currency,fx_to_reporting,date,source
+Alpha,10,EUR,1,2026-11-30,test
+Beta,50,NOK,0.1,2026-11-30,test
+Gamma,5,EUR,1,2026-11-30,test

@@ -1,0 +1,70 @@
+{
+ "revenue": [
+  {
+   "value": 300000,
+   "scale": "thousands",
+   "currency": "USD",
+   "quote": "Line | 300,000",
+   "section_id": "s0001",
+   "status": "ok"
+  }
+ ],
+ "ebit": [
+  {
+   "value": 45000,
+   "scale": "thousands",
+   "currency": "USD",
+   "quote": "Line | 45,000",
+   "section_id": "s0001",
+   "status": "ok"
+  }
+ ],
+ "depreciation_amortisation": [
+  {
+   "value": 15000,
+   "scale": "thousands",
+   "currency": "USD",
+   "quote": "Line | 15,000",
+   "section_id": "s0001",
+   "status": "ok"
+  }
+ ],
+ "cash": [
+  {
+   "value": 60000,
+   "scale": "thousands",
+   "currency": "USD",
+   "quote": "Line | 60,000",
+   "section_id": "s0001",
+   "status": "ok"
+  }
+ ],
+ "debt": [
+  {
+   "value": 120000,
+   "scale": "thousands",
+   "currency": "USD",
+   "quote": "Line | 120,000",
+   "section_id": "s0001",
+   "status": "ok"
+  },
+  {
+   "value": 9999,
+   "scale": "thousands",
+   "currency": "USD",
+   "quote": "Line | 9,999",
+   "section_id": "s0001",
+   "status": "number_not_in_quote"
+  }
+ ],
+ "shares": [
+  {
+   "value": 40000000,
+   "scale": "units",
+   "currency": null,
+   "quote": "Line | 4e+07",
+   "section_id": "s0001",
+   "status": "ok"
+  }
+ ]
+}

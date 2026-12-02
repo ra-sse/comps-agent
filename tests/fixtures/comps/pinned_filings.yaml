@@ -1,0 +1,4 @@
+- {company: Alpha, group: demo, subgroup: fabless}
+- {company: Beta, group: demo, subgroup: equipment}
+- {company: Gamma, group: demo, subgroup: fabless}
+- {company: Omega, group: eval, subgroup: null}
