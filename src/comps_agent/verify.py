@@ -8,6 +8,7 @@ from comps_agent.locate import squash
 
 SCALE_FACTORS = {"units": 1, "thousands": 1_000, "millions": 1_000_000}
 PLAIN_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+SEPARATOR_GAP = re.compile(r"(?<=\d)\s*([,.])\s*(?=\d)")  # "79,281 , 785", "507 ,001"
 
 
 def parse_number(token: str) -> float | None:
@@ -23,6 +24,18 @@ def numbers_in_quote(quote: str) -> set[float]:
     return {n for token in tokens if (n := parse_number(token)) is not None}
 
 
+def close_separator_gaps(quote: str) -> str:
+    """'79,281 , 785' -> '79,281,785': drop whitespace around a ',' or '.' between two digits."""
+    return SEPARATOR_GAP.sub(r"\1", quote)
+
+
+def number_in_quote(value: float, quote: str) -> bool:
+    """True if the value is in the quote; if not, retry once with separator gaps closed."""
+    if value in numbers_in_quote(quote):
+        return True
+    return value in numbers_in_quote(close_separator_gaps(quote))
+
+
 def check_component(component: dict, sections: dict[str, str]) -> dict:
     """Return the component plus a status, and scaled_value when the status is 'ok'."""
     section_text = sections.get(component["section_id"])
@@ -30,7 +43,7 @@ def check_component(component: dict, sections: dict[str, str]) -> dict:
         status = "section_not_found"
     elif squash(component["quote"]) not in squash(section_text):
         status = "quote_not_in_section"
-    elif abs(component["value"]) not in numbers_in_quote(component["quote"]):
+    elif not number_in_quote(abs(component["value"]), component["quote"]):
         status = "number_not_in_quote"
     else:
         status = "ok"

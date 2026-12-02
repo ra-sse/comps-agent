@@ -47,6 +47,27 @@ def test_stray_space_number():
     assert status(591331.0, "Cash and cash equivalents | 8 | 5 91,331 | 482", "s0002") == "ok"
 
 
+BESI_LINE = "Shares net of treasury at year end 79,281 , 785 79,3 12, 140"
+BESI_SECTIONS = {"s0107": "Shareholder information\n" + BESI_LINE}
+
+
+def test_stray_spaces_around_separator_pass():
+    result = check_component(component(79281785.0, BESI_LINE, "s0107", "units"), BESI_SECTIONS)
+    assert result["status"] == "ok"
+    assert result["quote"] == BESI_LINE  # the repair is only used for the comparison
+
+
+def test_number_not_in_quote_still_fails_after_repair():
+    result = check_component(component(79281786.0, BESI_LINE, "s0107", "units"), BESI_SECTIONS)
+    assert result["status"] == "number_not_in_quote"
+
+
+def test_quote_without_stray_spaces_unchanged():
+    assert status(5197.0, "Net sales | 2, 3 | 5,197 | 5,359") == "ok"
+    assert status(5359.0, "Net sales | 2, 3 | 5,197 | 5,359") == "ok"
+    assert status(5198.0, "Net sales | 2, 3 | 5,197 | 5,359") == "number_not_in_quote"
+
+
 def test_parentheses_and_sign_ignored():
     assert status(-1234.0, "Loss | (1,234) | 5", "s0002") == "ok"
 
