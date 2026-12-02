@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from comps_agent import llm
 from comps_agent.schemas import CompanyExtraction
 
-PROMPT_VERSION = "v2"  # change whenever INSTRUCTIONS change; printed in eval/report.md
+PROMPT_VERSION = "v3"  # change whenever INSTRUCTIONS change; printed in eval/report.md
 MAX_PROMPT_TOKENS = 100_000
 CHARS_PER_TOKEN = 4
 
