@@ -2,11 +2,18 @@
 
 import argparse
 from importlib.metadata import version
+from pathlib import Path
+
+from comps_agent.fetch import fetch_all
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="comps-agent")
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("version", help="print the installed version")
-    parser.parse_args(argv)
-    print(version("comps-agent"))
+    subcommands.add_parser("fetch", help="download the pinned ESEF filings")
+    args = parser.parse_args(argv)
+    if args.command == "fetch":
+        fetch_all(Path("config/pinned_filings.yaml"), Path("data/raw"))
+    else:
+        print(version("comps-agent"))

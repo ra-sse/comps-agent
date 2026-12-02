@@ -4,7 +4,10 @@ version = "0.1.0"
 description = "Comparable-company valuation from ESEF annual reports, with traceable numbers."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+]
 
 [project.scripts]
 comps-agent = "comps_agent.cli:main"
