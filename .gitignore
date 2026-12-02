@@ -1,0 +1,20 @@
+CLAUDE.md
+.claude/
+data/raw/
+data/prepared/
+output/
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# macOS
+.DS_Store
