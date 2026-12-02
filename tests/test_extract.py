@@ -65,9 +65,18 @@ def test_valid_answer_is_written(dirs, monkeypatch):
     assert written["revenue"][0]["value"] == 100.0
 
 
-def test_code_fences_are_stripped(dirs, monkeypatch):
-    fenced = "```json\n" + json.dumps(VALID_ANSWER) + "\n```"
-    monkeypatch.setattr(llm, "complete", lambda p: fenced)
+@pytest.mark.parametrize(
+    "wrap",
+    [
+        lambda j: j,
+        lambda j: "```json\n" + j + "\n```",
+        lambda j: "```json\n" + j + "\n```\n\n- **Debt:** left empty.\n- **Shares:** year end {x}",
+    ],
+    ids=["bare", "fenced", "fenced_with_commentary"],
+)
+def test_json_answer_is_parsed(dirs, monkeypatch, wrap):
+    answer = wrap(json.dumps(VALID_ANSWER))
+    monkeypatch.setattr(llm, "complete", lambda p: answer)
     assert run(dirs).revenue[0].quote == "Revenue 100"
 
 

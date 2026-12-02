@@ -1,7 +1,6 @@
 """Ask the LLM to read the located chunks of one report and return the six metrics."""
 
 import json
-import re
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -55,8 +54,13 @@ def build_prompt(prepared: dict, located: dict) -> str:
     return prompt
 
 
-def strip_code_fences(text: str) -> str:
-    return re.sub(r"^```\w*\s*|\s*```$", "", text.strip())
+def parse_answer(answer: str) -> dict:
+    """Read the first complete JSON object in the answer; text before and after it is ignored."""
+    start = answer.find("{")
+    if start == -1:
+        raise ValueError("no JSON object in the answer")
+    obj, _ = json.JSONDecoder().raw_decode(answer, start)
+    return obj
 
 
 def extract_company(
@@ -70,8 +74,8 @@ def extract_company(
     located = json.loads((located_dir / f"{key}.json").read_text())
     answer = llm.complete(build_prompt(prepared, located))
     try:
-        extraction = CompanyExtraction.model_validate_json(strip_code_fences(answer))
-    except ValidationError as error:
+        extraction = CompanyExtraction.model_validate(parse_answer(answer))
+    except (ValueError, ValidationError) as error:
         raise ValueError(f"Invalid LLM answer for {key}: {error}") from error
     extracted_dir.mkdir(parents=True, exist_ok=True)
     (extracted_dir / f"{key}.json").write_text(extraction.model_dump_json(indent=1))
