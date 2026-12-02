@@ -1,0 +1,46 @@
+# Accepted iXBRL concepts per metric, used by eval/run_eval.py as the reference values.
+# Only facts without extra dimensions count (no segment or parent-company breakdown),
+# for the fiscal year (duration) or the fiscal year end (instant).
+#
+# any_of: the metric is one concept; any of the listed concepts is accepted.
+# sum_of: the metric is the sum of every listed concept the company tags.
+#
+# Lines marked "DECIDE" are commented out on purpose: they need a rule before they count.
+
+revenue:
+  any_of:
+    - ifrs-full:Revenue  # total revenue on the income statement
+    - ifrs-full:RevenueFromContractsWithCustomers  # used instead of Revenue by ASML, ASM, BE Semi
+
+ebit:
+  any_of:
+    - ifrs-full:ProfitLossFromOperatingActivities  # operating profit as reported; tagged by all ten
+
+depreciation_amortisation:
+  any_of:
+    - ifrs-full:AdjustmentsForDepreciationAndAmortisationExpense  # D&A add-back in the cash flow statement
+    - ifrs-full:DepreciationAndAmortisationExpense  # D&A as an expense line in the income statement
+    # DECIDE: these totals include impairment, so they are not pure D&A.
+    # - ifrs-full:AdjustmentsForDepreciationAndAmortisationExpenseAndImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss
+    # - ifrs-full:DepreciationAmortisationAndImpairmentLossReversalOfImpairmentLossRecognisedInProfitOrLoss
+
+cash:
+  any_of:
+    - ifrs-full:CashAndCashEquivalents  # balance sheet line; excludes short-term deposits
+
+debt:
+  sum_of:
+    - ifrs-full:LongtermBorrowings  # non-current borrowings
+    - ifrs-full:ShorttermBorrowings  # current borrowings other than the current portion of long-term debt
+    - ifrs-full:CurrentPortionOfLongtermBorrowings  # current portion of non-current borrowings
+    - ifrs-full:CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings  # the two above combined; no company tags both forms
+    - ifrs-full:NoncurrentLeaseLiabilities  # lease liabilities are interest-bearing debt in our definition
+    - ifrs-full:CurrentLeaseLiabilities
+    # DECIDE: KONE tags its interest-bearing debt only with these broad concepts, which other
+    # companies use for derivatives and contingent consideration.
+    # - ifrs-full:NoncurrentFinancialLiabilities
+    # - ifrs-full:OtherCurrentFinancialLiabilities
+
+shares:
+  any_of:
+    - ifrs-full:NumberOfSharesOutstanding  # period-end count; weighted-average shares are not accepted
