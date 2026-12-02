@@ -9,6 +9,16 @@ CONFIG_PATH = Path("config/llm.yaml")
 CACHE_DIR = Path("data/cache")
 
 
+def _answer_text(response) -> str:
+    """Join the text blocks of a response; thinking blocks are skipped."""
+    if response.stop_reason == "max_tokens":
+        raise ValueError("LLM answer was cut off (stop_reason=max_tokens)")
+    texts = [block.text for block in response.content if block.type == "text"]
+    if not texts:
+        raise ValueError("LLM response has no text block")
+    return "".join(texts)
+
+
 def _anthropic(prompt: str, model: str, max_tokens: int) -> str:
     import anthropic
 
@@ -18,7 +28,7 @@ def _anthropic(prompt: str, model: str, max_tokens: int) -> str:
         max_tokens=max_tokens,
         messages=[{"role": "user", "content": prompt}],
     )
-    return response.content[0].text
+    return _answer_text(response)
 
 
 PROVIDERS = {"anthropic": _anthropic}
