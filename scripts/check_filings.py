@@ -7,12 +7,20 @@ ESEF annual report with xHTML + xBRL-JSON on filings.xbrl.org?
 
 Run with:
     uv run --python 3.12 scripts/check_filings.py ASML BESI "Infineon=Infineon Technologies AG"
-    uv run --python 3.12 scripts/check_filings.py --file companies.yaml
+    uv run --python 3.12 scripts/check_filings.py --file config/companies.yaml
+    uv run --python 3.12 scripts/check_filings.py --file config/companies.yaml --pin config/pinned_filings.yaml
 
 Each company is a search name, optionally followed by "=exact legal name" to
-pick one entity when several match. The YAML file is a plain mapping:
-    ASML: ASML Holding N.V.   # search name: exact legal name (may be empty)
+pick one entity when several match. The YAML file maps a search name to either the exact legal name (may be empty)
+or a mapping with optional legal_name, group (demo/eval) and subgroup:
     BESI:
+    ASML: ASML Holding N.V.
+    ASM International:
+      legal_name: ASM International N.V.
+      group: demo
+      subgroup: equipment
+With --pin, the eligible companies are written to a YAML file with the exact
+filing URLs, so later pipeline steps use the same filing every time.
 
 Not part of the pipeline. No LLM calls. Selection logic:
 1. Find the latest full annual reporting period (never an older year).
@@ -89,6 +97,8 @@ class Variant:
 @dataclass
 class Result:
     search_name: str
+    group: str | None = None
+    subgroup: str | None = None
     entity_name: str = "-"
     lei: str = "-"
     fiscal_year_end: str = "-"
@@ -280,35 +290,79 @@ def yes_no(flag: bool) -> str:
     return "yes" if flag else "no"
 
 
-def read_companies() -> dict[str, str | None]:
-    """Company list from the command line or a YAML file: {search name: exact name or None}."""
+@dataclass
+class CompanyInput:
+    expected_name: str | None = None
+    group: str | None = None
+    subgroup: str | None = None
+
+
+def parse_company(value) -> CompanyInput:
+    """Old format: the value is the legal name (or empty). New format: a mapping."""
+    if isinstance(value, dict):
+        return CompanyInput(
+            expected_name=str(value["legal_name"]) if value.get("legal_name") else None,
+            group=value.get("group"),
+            subgroup=value.get("subgroup"),
+        )
+    return CompanyInput(expected_name=str(value) if value else None)
+
+
+def read_companies() -> tuple[dict[str, CompanyInput], str | None]:
+    """Company list from the command line or a YAML file, plus the --pin path."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("companies", nargs="*", help='search name, or "search name=exact legal name"')
-    parser.add_argument("--file", help="YAML file mapping search name to exact legal name")
+    parser.add_argument("--file", help="YAML file with the companies (see top of this file)")
+    parser.add_argument("--pin", help="write the eligible filings to this YAML file")
     args = parser.parse_args()
-    companies: dict[str, str | None] = {}
+    companies: dict[str, CompanyInput] = {}
     if args.file:
         with open(args.file, encoding="utf-8") as handle:
-            companies.update({str(k): (str(v) if v else None) for k, v in yaml.safe_load(handle).items()})
+            companies.update({str(k): parse_company(v) for k, v in yaml.safe_load(handle).items()})
     for item in args.companies:
         name, _, expected = item.partition("=")
-        companies[name.strip()] = expected.strip() or None
+        companies[name.strip()] = CompanyInput(expected_name=expected.strip() or None)
     if not companies:
         parser.error("give at least one company, or --file")
-    return companies
+    return companies, args.pin
+
+
+def write_pinned_file(results: list[Result], path: str) -> None:
+    """Write the eligible companies with the exact filing URLs that were checked."""
+    pinned = []
+    for r in results:
+        if r.status != "ELIGIBLE":
+            continue
+        filing = r.selected.filing
+        pinned.append({
+            "company": r.search_name,
+            "legal_name": r.entity_name,
+            "lei": r.lei,
+            "group": r.group,
+            "subgroup": r.subgroup,
+            "period_end": r.fiscal_year_end,
+            "language": r.selected.language,
+            "standard": r.reporting_standard,
+            "xhtml_url": filing.xhtml_url,
+            "json_url": filing.json_url,
+        })
+    with open(path, "w", encoding="utf-8") as handle:
+        yaml.safe_dump(pinned, handle, sort_keys=False, allow_unicode=True)
 
 
 def main() -> None:
-    companies = read_companies()
+    companies, pin_path = read_companies()
     install_user_agent()
     results = []
-    for search_name, expected_name in companies.items():
+    for search_name, company in companies.items():
         try:
-            results.append(check_company(search_name, expected_name))
+            result = check_company(search_name, company.expected_name)
         except Exception as error:  # keep going: every company must be checked
-            results.append(Result(search_name, status=f"CHECK FAILED: {error!r}"))
+            result = Result(search_name, status=f"CHECK FAILED: {error!r}")
+        result.group, result.subgroup = company.group, company.subgroup
+        results.append(result)
 
-    columns = ["Entity", "LEI", "FY end", "Standard", "Language variants (detected)", "Selected", "xHTML", "xBRL-JSON", "Source filing URL", "Eligibility"]
+    columns = ["Group", "Entity", "LEI", "FY end", "Standard", "Language variants (detected)", "Selected", "xHTML", "xBRL-JSON", "Source filing URL", "Eligibility"]
     print("| " + " | ".join(columns) + " |")
     print("|" + "---|" * len(columns))
     for r in results:
@@ -318,8 +372,12 @@ def main() -> None:
         xhtml = yes_no(shown.xhtml_ok) if shown else "-"
         xjson = yes_no(shown.json_ok) if shown else "-"
         url = shown.filing.xhtml_url if shown else "-"
-        cells = [r.entity_name, r.lei, r.fiscal_year_end, r.reporting_standard, variants, selected, xhtml, xjson, url, r.status]
+        cells = [f"{r.group or '-'}/{r.subgroup or '-'}", r.entity_name, r.lei, r.fiscal_year_end, r.reporting_standard, variants, selected, xhtml, xjson, url, r.status]
         print("| " + " | ".join(cells) + " |")
+
+    if pin_path:
+        write_pinned_file(results, pin_path)
+        print(f"\nWrote eligible filings to {pin_path}")
 
     print("\nNotes:")
     for r in results:
