@@ -5,6 +5,7 @@ data/prepared/
 data/located/
 data/cache/
 data/extracted/
+data/verified/
 output/
 .env
 .env.*

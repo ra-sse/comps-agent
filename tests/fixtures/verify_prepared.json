@@ -1,0 +1,7 @@
+{
+ "company": "test_v",
+ "sections": [
+  {"id": "s0001", "text": "Consolidated income\nNet sales | 2, 3 | 5,197 | 5,359\nOperating profit | 438 | 449"},
+  {"id": "s0002", "text": "Balance sheet\nCash and cash equivalents | 8 | 5 91,331 | 482\nLoss | (1,234) | 5"}
+ ]
+}
