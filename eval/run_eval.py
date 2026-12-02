@@ -91,6 +91,17 @@ def headline(rows: list[dict]) -> list[dict]:
     return [r for r in rows if r["reference"] and r["reference"]["quality"] == "full"]
 
 
+def manual_cases(entries: list[dict], rows: list[dict]) -> list[dict]:
+    """Each manual entry with the extracted value and a verdict; 'pending' if value is null."""
+    extracted = {(r["company"], r["metric"]): r["extracted"] for r in rows}
+    cases = []
+    for e in entries:
+        value = extracted[(e["company"], e["metric"])]
+        result = "pending" if e["value"] is None else judge(value, abs(e["value"]))
+        cases.append({**e, "extracted": value, "result": result})
+    return cases
+
+
 def stats(rows: list[dict]) -> list[str]:
     """Accuracy, unit errors, citation validity and coverage for a group of rows."""
     scored = headline(rows)
@@ -123,10 +134,12 @@ def case(r: dict) -> list[str]:
             ref["concept"], r["result"]]
 
 
-def render(rows: list[dict], provider: str, model: str, today: str) -> str:
+def render(rows: list[dict], manual: list[dict], provider: str, model: str, today: str) -> str:
     stat_header = ["accuracy", "unit errors", "citation validity", "coverage"]
     case_header = ["company", "metric", "extracted", "reference", "concept", "result"]
     companies = sorted({r["company"] for r in rows})
+    judged = [m for m in manual if m["result"] != "pending"]
+    manual_accuracy = share(sum(m["result"] == "correct" for m in judged), len(judged))
     lines = [
         "# Extraction evaluation", "",
         f"- date: {today}", f"- provider: {provider}", f"- model: {model}",
@@ -154,6 +167,14 @@ def render(rows: list[dict], provider: str, model: str, today: str) -> str:
                  "no accepted ifrs-full concept tagged"] for r in rows if not r["reference"]]),
         "## All cases", "",
         *table(case_header, [case(r) for r in rows]),
+        "## Manual reference (not in the headline)", "",
+        "Values read by hand from the reports (eval/manual_reference.yaml), compared as "
+        "absolute values with ±0.5% tolerance.", "",
+        f"**Manual reference accuracy: {manual_accuracy}** ({len(manual) - len(judged)} pending)",
+        "",
+        *table(["company", "metric", "extracted", "manual", "result", "source"],
+               [[m["company"], m["metric"], number(m["extracted"]), number(m["value"]),
+                 m["result"], m["source"]] for m in manual]),
     ]
     return "\n".join(lines)
 
@@ -168,7 +189,8 @@ def main() -> None:
         for row in evaluate_company(company_key(entry["company"]), entry["period_end"],
                                     Path("data/raw"), Path("data/verified"), tag_map)
     ]
-    report = render(rows, llm["provider"], llm["model"], date.today().isoformat())
+    manual = manual_cases(yaml.safe_load(Path("eval/manual_reference.yaml").read_text()), rows)
+    report = render(rows, manual, llm["provider"], llm["model"], date.today().isoformat())
     Path("eval/report.md").write_text(report)
     print(report)
 

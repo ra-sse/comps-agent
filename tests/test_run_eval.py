@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from eval.run_eval import headline, judge, load_tagged, reference
+from eval.run_eval import headline, judge, load_tagged, manual_cases, reference
 
 FIXTURE = Path(__file__).parent / "fixtures" / "xbrl_test_ab.json"
 REVENUE = {"any_of": ["ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers"]}
@@ -48,3 +48,13 @@ def test_no_reference_is_not_counted():
     assert reference(REVENUE, {}) is None
     rows = [{"reference": None, "result": "no_reference"}]
     assert headline(rows) == []
+
+
+@pytest.mark.parametrize("manual, result", [
+    (1_002_000, "correct"), (-1_002_000, "correct"), (1_100_000, "wrong"), (None, "pending"),
+])
+def test_manual_reference_verdict(manual, result):
+    rows = [{"company": "test_ab", "metric": "shares", "extracted": 1_000_000.0}]
+    entry = {"company": "test_ab", "metric": "shares", "value": manual, "source": "Note 20"}
+    [case] = manual_cases([entry], rows)
+    assert (case["extracted"], case["result"]) == (1_000_000.0, result)

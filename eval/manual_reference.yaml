@@ -1,0 +1,29 @@
+# Reference values read by hand from the annual reports, for cases the iXBRL tags do not
+# cover reliably. Used by eval/run_eval.py in its own "Manual reference" section only;
+# these cases never count towards the headline accuracy.
+#
+# Rules:
+# - value: full units, not scaled (EUR 1.2 million is 1200000); null until filled in.
+# - shares: number of shares outstanding at fiscal year end, excluding treasury shares.
+# - debt: current + non-current borrowings plus current + non-current lease liabilities,
+#   as on the balance sheet (the definition in CLAUDE.md).
+# - source: where in the report the value was found, with the line, e.g.
+#   "Balance sheet, p. 112: Non-current borrowings 1,234.5 + Current borrowings 56.7".
+
+- {company: asml, metric: shares, value: null, source: ""}
+- {company: asm_international, metric: shares, value: null, source: ""}
+- {company: be_semi, metric: shares, value: null, source: ""}
+- {company: nordic_semiconductor, metric: shares, value: null, source: ""}
+- {company: stmicroelectronics, metric: shares, value: null, source: ""}
+- {company: kone, metric: shares, value: null, source: ""}
+- {company: metso, metric: shares, value: null, source: ""}
+- {company: konecranes, metric: shares, value: null, source: ""}
+- {company: valmet, metric: shares, value: null, source: ""}
+- {company: iss, metric: shares, value: null, source: ""}
+
+- {company: asm_international, metric: debt, value: null, source: ""}
+- {company: kone, metric: debt, value: null, source: ""}
+- {company: iss, metric: debt, value: null, source: ""}
+- {company: konecranes, metric: debt, value: null, source: ""}
+- {company: stmicroelectronics, metric: debt, value: null, source: ""}
+- {company: asml, metric: debt, value: null, source: ""}
