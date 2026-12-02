@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL"
+      xmlns:xbrli="http://www.xbrl.org/2003/instance">
+<head><title>Test AB annual report</title></head>
+<body>
+<div style="display:none"><ix:header><ix:hidden>HIDDEN_SECRET</ix:hidden>
+<ix:resources><xbrli:context id="c1"><xbrli:entity>HIDDEN_ENTITY</xbrli:entity></xbrli:context></ix:resources></ix:header></div>
+<img src="data:image/png;base64,AAAABBBBCCCC" alt="logo"/>
+<div>Income statement</div>
+<table>
+  <tr><td>Revenue</td><td></td><td><ix:nonFraction name="ifrs-full:Revenue" contextRef="c1" scale="3">1,234</ix:nonFraction></td><td>1,100</td></tr>
+  <tr><td>Operating profit</td><td>(<ix:nonFraction name="x" contextRef="c1">56</ix:nonFraction>)</td></tr>
+</table>
+<div><span>Net sales</span> <span>4,187.8</span> <span>4,227.0</span></div>
+<ix:nonNumeric name="x" contextRef="c1"><div>Cash and cash equivalents <span>789</span></div></ix:nonNumeric>
+</body>
+</html>

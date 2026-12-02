@@ -5,6 +5,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from comps_agent.fetch import fetch_all
+from comps_agent.prepare import prepare_all
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -12,8 +13,11 @@ def main(argv: list[str] | None = None) -> None:
     subcommands = parser.add_subparsers(dest="command", required=True)
     subcommands.add_parser("version", help="print the installed version")
     subcommands.add_parser("fetch", help="download the pinned ESEF filings")
+    subcommands.add_parser("prepare", help="turn raw reports into plain-text chunks")
     args = parser.parse_args(argv)
     if args.command == "fetch":
         fetch_all(Path("config/pinned_filings.yaml"), Path("data/raw"))
+    elif args.command == "prepare":
+        prepare_all(Path("data/raw"), Path("data/prepared"))
     else:
         print(version("comps-agent"))

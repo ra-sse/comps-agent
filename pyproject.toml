@@ -5,6 +5,7 @@ description = "Comparable-company valuation from ESEF annual reports, with trace
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "lxml>=6.2.1",
     "pyyaml>=6.0.4",
     "requests>=2.34.2",
 ]
