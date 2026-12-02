@@ -6,6 +6,7 @@ from pathlib import Path
 
 import yaml
 
+from comps_agent.extract import PROMPT_VERSION
 from comps_agent.fetch import company_key
 
 TOLERANCE = 0.005  # +-0.5% of the reference
@@ -143,7 +144,7 @@ def render(rows: list[dict], manual: list[dict], provider: str, model: str, toda
     lines = [
         "# Extraction evaluation", "",
         f"- date: {today}", f"- provider: {provider}", f"- model: {model}",
-        "- prompt version: v1 (baseline)", "",
+        f"- prompt version: {PROMPT_VERSION}", "",
         "Accuracy counts only cases with a full reference (tolerance ±0.5%). Unit errors are "
         "values off by a factor of 1,000 or 1,000,000. Citation validity is the share of "
         "extracted components that passed verification. Coverage is the share of metrics with "

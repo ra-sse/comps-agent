@@ -29,6 +29,9 @@ KEYWORDS = {
         "issued shares", "ordinary shares", "share capital", "earnings per share",
         "basic", "diluted",
     ],
+    "lease_liabilities": [
+        "lease liabilities", "lease liability", "lease financial liabilities",
+    ],
 }
 
 

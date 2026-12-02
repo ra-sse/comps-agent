@@ -24,6 +24,13 @@ def test_debit_does_not_match_and_stray_spaces_do():
     assert score_chunk("Rev enue | 5 91,331 | 6 0 7,473", INCOME) == 1
 
 
+def test_lease_liabilities_target_matches_note_lines():
+    leases = KEYWORDS["lease_liabilities"]
+    assert score_chunk("Lease financial liabilities | 324 | 301", leases) == 1
+    assert score_chunk("Non-current LEASE LIABILITIES | 190.6 | 175.2", leases) == 1
+    assert score_chunk("Leased equipment | 12 | 14", leases) == 0
+
+
 def test_statement_starting_in_previous_chunk_is_included():
     chunks = json.loads(FIXTURE.read_text())["sections"]
     result = locate_target(chunks, INCOME)

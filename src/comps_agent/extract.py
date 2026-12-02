@@ -8,6 +8,7 @@ from pydantic import ValidationError
 from comps_agent import llm
 from comps_agent.schemas import CompanyExtraction
 
+PROMPT_VERSION = "v2"  # change whenever INSTRUCTIONS change; printed in eval/report.md
 MAX_PROMPT_TOKENS = 100_000
 CHARS_PER_TOKEN = 4
 
@@ -26,14 +27,19 @@ formatting exactly as in the text.
 - "scale" comes from the statement heading: "units", "thousands" or "millions".
 - "quote" is one line copied verbatim from the text, stray spaces included. "section_id" is the \
 id of the section the quote is in.
-- revenue, ebit, cash and shares: exactly one line each.
+- revenue, ebit and cash: exactly one line each.
 - ebit is operating profit as reported. Do not compute it; leave the list empty if not reported.
-- debt: every interest-bearing borrowing line, current and non-current, including lease \
-liabilities if reported as separate lines.
+- debt: every interest-bearing borrowing line, current and non-current. Also include current \
+and non-current lease liabilities wherever the report discloses them (balance sheet or notes), \
+but only if they are not already included in a borrowing or loan line you return. If the report \
+says a loans line includes lease liabilities, do not add them again.
 - depreciation_amortisation: the total depreciation and amortisation line, or its component \
 lines if there is no total.
-- shares: shares outstanding at period end, else the best available share count. \
-Shares have no currency (null).
+- shares: the count of shares outstanding at period end, excluding treasury shares. A weighted \
+average is wrong, and an issued-share total that includes treasury shares is wrong. If the \
+report only gives issued shares and treasury shares as separate lines, return both as \
+components, the treasury shares as a negative number; code sums them. Do not calculate \
+anything yourself. Shares have no currency (null).
 - Leave a list empty rather than guess.
 
 Return only JSON, an object with the keys revenue, ebit, depreciation_amortisation, cash, debt \

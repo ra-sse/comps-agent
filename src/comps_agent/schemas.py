@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 
 class Metric(BaseModel):
-    value: float  # as printed, sign included, never scaled or converted
+    value: float  # as printed, sign included (treasury shares negative), never scaled or converted
     scale: Literal["units", "thousands", "millions"]
     currency: str | None  # shares have no currency
     quote: str  # the exact line from the report
