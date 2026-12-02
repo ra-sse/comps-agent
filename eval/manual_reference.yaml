@@ -6,7 +6,7 @@
 # - value: full units, not scaled (EUR 1.2 million is 1200000); null until filled in.
 # - shares: number of shares outstanding at fiscal year end, excluding treasury shares.
 # - debt: current + non-current borrowings plus current + non-current lease liabilities,
-#   as on the balance sheet (the definition in CLAUDE.md).
+#   as on the balance sheet (the definition in the README).
 # - source: where in the report the value was found, with the line, e.g.
 #   "Balance sheet, p. 112: Non-current borrowings 1,234.5 + Current borrowings 56.7".
 
