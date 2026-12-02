@@ -3,6 +3,7 @@ CLAUDE.md
 data/raw/
 data/prepared/
 data/located/
+data/cache/
 output/
 .env
 .env.*
