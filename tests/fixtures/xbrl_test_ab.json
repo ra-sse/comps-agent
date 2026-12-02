@@ -1,0 +1,10 @@
+{
+ "facts": {
+  "f1": {"value": "1000000.0", "dimensions": {"concept": "ifrs-full:Revenue", "entity": "scheme:X", "period": "2025-01-01T00:00:00/2026-01-01T00:00:00", "unit": "iso4217:EUR"}},
+  "f2": {"value": "900000.0", "dimensions": {"concept": "ifrs-full:Revenue", "entity": "scheme:X", "period": "2024-01-01T00:00:00/2025-01-01T00:00:00", "unit": "iso4217:EUR"}},
+  "f3": {"value": "400000.0", "dimensions": {"concept": "ifrs-full:Revenue", "entity": "scheme:X", "period": "2025-01-01T00:00:00/2026-01-01T00:00:00", "unit": "iso4217:EUR", "ifrs-full:SegmentsAxis": "x:SegmentA"}},
+  "f4": {"value": "250000.0", "dimensions": {"concept": "ifrs-full:Revenue", "entity": "scheme:X", "period": "2025-10-01T00:00:00/2026-01-01T00:00:00", "unit": "iso4217:EUR"}},
+  "f5": {"value": "50000.0", "dimensions": {"concept": "ifrs-full:CashAndCashEquivalents", "entity": "scheme:X", "period": "2026-01-01T00:00:00", "unit": "iso4217:EUR"}},
+  "f6": {"value": "70000.0", "dimensions": {"concept": "x:OwnCash", "entity": "scheme:X", "period": "2026-01-01T00:00:00", "unit": "iso4217:EUR"}}
+ }
+}

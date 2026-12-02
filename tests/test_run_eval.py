@@ -1,0 +1,50 @@
+from pathlib import Path
+
+import pytest
+
+from eval.run_eval import headline, judge, load_tagged, reference
+
+FIXTURE = Path(__file__).parent / "fixtures" / "xbrl_test_ab.json"
+REVENUE = {"any_of": ["ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers"]}
+DEBT = {"sum_of": {"borrowings": ["ifrs-full:LongtermBorrowings"],
+                   "leases": ["ifrs-full:NoncurrentLeaseLiabilities"]}}
+
+
+def test_only_fiscal_year_facts_without_dimensions_and_standard_concepts_are_loaded():
+    tagged = load_tagged(FIXTURE, "2025-12-31")
+    assert tagged == {"ifrs-full:Revenue": 1_000_000, "ifrs-full:CashAndCashEquivalents": 50_000}
+
+
+@pytest.mark.parametrize("extracted, result", [
+    (100.5, "correct"), (99.5, "correct"), (100.6, "wrong"), (99.4, "wrong"), (None, "wrong"),
+])
+def test_tolerance_edge(extracted, result):
+    assert judge(extracted, 100.0) == result
+
+
+@pytest.mark.parametrize("extracted", [100_000.0, 100_000_000.0, 0.1])
+def test_unit_error_is_detected(extracted):
+    assert judge(extracted, 100.0) == "unit_error"
+
+
+def test_revenue_prefers_revenue_over_contracts_with_customers():
+    both = {"ifrs-full:Revenue": 11_800, "ifrs-full:RevenueFromContractsWithCustomers": 11_754}
+    assert reference(REVENUE, both)["value"] == 11_800
+    only_contracts = {"ifrs-full:RevenueFromContractsWithCustomers": 11_754}
+    contracts = reference(REVENUE, only_contracts)["concept"]
+    assert contracts == "ifrs-full:RevenueFromContractsWithCustomers"
+
+
+def test_debt_without_leases_is_partial_and_excluded_from_headline():
+    both = {"ifrs-full:LongtermBorrowings": 10, "ifrs-full:NoncurrentLeaseLiabilities": 5}
+    full = reference(DEBT, both)
+    partial = reference(DEBT, {"ifrs-full:LongtermBorrowings": 10})
+    assert (full["value"], full["quality"], partial["quality"]) == (15, "full", "partial")
+    rows = [{"reference": full, "result": "correct"}, {"reference": partial, "result": "correct"}]
+    assert headline(rows) == rows[:1]
+
+
+def test_no_reference_is_not_counted():
+    assert reference(REVENUE, {}) is None
+    rows = [{"reference": None, "result": "no_reference"}]
+    assert headline(rows) == []

@@ -27,6 +27,7 @@ packages = ["src/comps_agent"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]  # lets tests import eval/run_eval.py
 
 [tool.ruff]
 line-length = 100
