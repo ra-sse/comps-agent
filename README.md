@@ -7,15 +7,11 @@ outstanding) from the report text, computes EV multiples in Excel and writes a
 one-page memo. Every number links back to its source quote, and extraction
 accuracy is measured against the companies' own iXBRL tags.
 
-Status: project skeleton only; the pipeline steps are not implemented yet.
-
 ## Run
 
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
 
     uv sync
-    make run     # run the pipeline steps
-    make eval    # compare extracted values with the iXBRL tags
     make test    # unit tests
     make lint    # ruff
 
