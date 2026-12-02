@@ -4,6 +4,7 @@ data/raw/
 data/prepared/
 data/located/
 data/cache/
+data/extracted/
 output/
 .env
 .env.*

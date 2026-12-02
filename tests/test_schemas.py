@@ -29,6 +29,13 @@ def test_missing_quote_is_rejected():
         Metric(**without_quote)
 
 
-def test_metric_can_be_none():
-    fields = dict.fromkeys(CompanyExtraction.model_fields)
-    assert CompanyExtraction(**fields).revenue is None
+def test_currency_can_be_none():
+    assert Metric(**{**VALID, "currency": None}).currency is None
+
+
+def test_company_extraction_holds_lists_of_components():
+    fields = {name: [] for name in CompanyExtraction.model_fields}
+    fields["debt"] = [VALID, VALID]
+    extraction = CompanyExtraction(**fields)
+    assert len(extraction.debt) == 2
+    assert extraction.revenue == []
