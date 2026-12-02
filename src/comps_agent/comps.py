@@ -2,6 +2,9 @@
 
 import csv
 import json
+import shutil
+import subprocess
+import tempfile
 from itertools import groupby
 from pathlib import Path
 
@@ -146,3 +149,14 @@ def build_comps(
             comps[f"{col}{r}"].number_format = number_format
     output_path.parent.mkdir(parents=True, exist_ok=True)
     workbook.save(output_path)
+
+
+def recalculate(path: Path) -> None:
+    """Let LibreOffice compute every formula, so the results are stored next to the formulas."""
+    soffice = shutil.which("soffice")
+    if soffice is None:
+        raise RuntimeError("LibreOffice (soffice) not found; it is needed to store formula results")
+    with tempfile.TemporaryDirectory() as out_dir:
+        command = [soffice, "--headless", "--convert-to", "xlsx", "--outdir", out_dir, str(path)]
+        subprocess.run(command, check=True, capture_output=True, timeout=120)
+        shutil.move(Path(out_dir) / path.name, path)

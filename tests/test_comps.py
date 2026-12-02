@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from openpyxl import load_workbook
 
-from comps_agent.comps import build_comps
+from comps_agent.comps import build_comps, recalculate
 
 FIXTURES = Path(__file__).parent / "fixtures" / "comps"
 FIRST, LAST = 4, 6  # data rows of the three demo companies on the Comps sheet
@@ -90,3 +90,18 @@ def test_libreoffice_recalculation_matches_python(tmp_path):
         actual = [comps[f"{col}{row}"].value for col in "OPQ"]
         assert actual == pytest.approx(expected_multiples(name.lower(), price, fx)), name
     assert column(comps, "R") == [1, 0, 2]  # Beta: failed debt line; Gamma: D&A row + metric
+
+
+@pytest.mark.skipif(shutil.which("soffice") is None, reason="LibreOffice (soffice) not installed")
+def test_recalculate_stores_results_and_keeps_formulas(tmp_path):
+    output = build(tmp_path)
+    recalculate(output)
+    median = f"O{LAST + 2}"
+    assert load_workbook(output)["Comps"][median].value == f"=MEDIAN(O{FIRST}:O{LAST})"
+    assert isinstance(load_workbook(output, data_only=True)["Comps"][median].value, float)
+
+
+def test_recalculate_without_soffice_stops(tmp_path, monkeypatch):
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    with pytest.raises(RuntimeError, match="soffice"):
+        recalculate(tmp_path / "comps.xlsx")
