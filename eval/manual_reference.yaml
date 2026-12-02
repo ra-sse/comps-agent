@@ -13,7 +13,7 @@
 - {company: asml, metric: shares, value: null, source: ""}
 - {company: asm_international, metric: shares, value: 48881549, source: "p.46: 49,328,548 issued common shares minus 446,999 treasury shares; p.45 market capitalization based on 48,881,549 outstanding shares"}
 - {company: be_semi, metric: shares, value: 79281785, source: "Shareholder Information: number of ordinary shares net of shares held in treasury at year end 79,281,785 (81,146,738 issued minus 1,864,953 treasury)"}
-- {company: nordic_semiconductor, metric: shares, value: 199781600, source: "Annual report 2025 Financial statements, shareholder table: total shares outstanding 199 781 600; table date and treasury shares not verified"}
+- {company: nordic_semiconductor, metric: shares, value: 198287005, source: "Note 23 Shares outstanding, closing balance 31.12.2025: shares issued 199,781,600, shares outstanding 198,287,005 (the earlier shareholder table total 199,781,600 is the issued count)"}
 - {company: stmicroelectronics, metric: shares, value: 888768150, source: "Major shareholders table: total common shares 911,281,918 minus treasury shares 22,513,768 (ST Holding 250,704,754 + public 638,063,396)"}
 - {company: kone, metric: shares, value: 517858622, source: "Board of Directors' Report, Shares and share capital: total shares 529,395,860 minus treasury shares 11,537,238 (market cap footnote confirms treasury shares are excluded)"}
 - {company: metso, metric: shares, value: null, source: ""}
