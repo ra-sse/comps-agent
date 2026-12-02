@@ -1,0 +1,100 @@
+- company: ASML
+  legal_name: ASML Holding N.V.
+  lei: 724500Y6DUVHQD6OXN27
+  group: demo
+  subgroup: equipment
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/724500Y6DUVHQD6OXN27/2025-12-31/ESEF/NL/0/asml-2025-12-31-1-en/reports/asml-2025-12-31-1-en.xhtml
+  json_url: https://filings.xbrl.org/724500Y6DUVHQD6OXN27/2025-12-31/ESEF/NL/0/asml-2025-12-31-1-en.json
+- company: ASM International
+  legal_name: ASM International N.V.
+  lei: 7245001I22ND6ZFHX623
+  group: demo
+  subgroup: equipment
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/7245001I22ND6ZFHX623/2025-12-31/ESEF/NL/0/asm-2025-12-31-1-en/reports/asm-2025-12-31-1-en.xhtml
+  json_url: https://filings.xbrl.org/7245001I22ND6ZFHX623/2025-12-31/ESEF/NL/0/asm-2025-12-31-1-en.json
+- company: BE Semi
+  legal_name: BE Semiconductor Industries N.V.
+  lei: 7245007A1YFLI2GNYX06
+  group: demo
+  subgroup: equipment
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/7245007A1YFLI2GNYX06/2025-12-31/ESEF/NL/0/7245007A1YFLI2GNYX06-2025-12-31-0-en/reports/7245007A1YFLI2GNYX06-2025-12-31-0-en.xhtml
+  json_url: https://filings.xbrl.org/7245007A1YFLI2GNYX06/2025-12-31/ESEF/NL/0/7245007A1YFLI2GNYX06-2025-12-31-0-en.json
+- company: Nordic Semiconductor
+  legal_name: NORDIC SEMICONDUCTOR ASA
+  lei: 5967007LIEEXZXJGFK95
+  group: demo
+  subgroup: fabless
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/5967007LIEEXZXJGFK95/2025-12-31/ESEF/NO/0/nordicsemi-2025-12-31-en/reports/nordicsemi-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/5967007LIEEXZXJGFK95/2025-12-31/ESEF/NO/0/nordicsemi-2025-12-31-en.json
+- company: STMicroelectronics
+  legal_name: STMICROELECTRONICS N.V.
+  lei: 213800Z8NOHIKRI42W10
+  group: demo
+  subgroup: idm
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/213800Z8NOHIKRI42W10/2025-12-31/ESEF/NL/0/stm-2025-12-31-1-en/reports/stm-2025-12-31-1-en.xhtml
+  json_url: https://filings.xbrl.org/213800Z8NOHIKRI42W10/2025-12-31/ESEF/NL/0/stm-2025-12-31-1-en.json
+- company: KONE
+  legal_name: KONE OYJ
+  lei: 2138001CNF45JP5XZK38
+  group: eval
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/2138001CNF45JP5XZK38/2025-12-31/ESEF/FI/0/2138001CNF45JP5XZK38-2025-12-31-en/reports/2138001CNF45JP5XZK38-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/2138001CNF45JP5XZK38/2025-12-31/ESEF/FI/0/2138001CNF45JP5XZK38-2025-12-31-en.json
+- company: Metso
+  legal_name: METSO OYJ
+  lei: 549300R0VN9C371W0E07
+  group: eval
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/549300R0VN9C371W0E07/2025-12-31/ESEF/FI/1/549300R0VN9C371W0E07-2025-12-31-en/reports/549300R0VN9C371W0E07-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/549300R0VN9C371W0E07/2025-12-31/ESEF/FI/1/549300R0VN9C371W0E07-2025-12-31-en.json
+- company: Konecranes
+  legal_name: Konecranes Oyj
+  lei: 549300EF0CDEQZBMA096
+  group: eval
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/549300EF0CDEQZBMA096/2025-12-31/ESEF/FI/0/549300EF0CDEQZBMA096-2025-12-31-en/reports/549300EF0CDEQZBMA096-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/549300EF0CDEQZBMA096/2025-12-31/ESEF/FI/0/549300EF0CDEQZBMA096-2025-12-31-en.json
+- company: Valmet
+  legal_name: VALMET OYJ
+  lei: 213800D9O7FUQDH83V62
+  group: eval
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/213800D9O7FUQDH83V62/2025-12-31/ESEF/FI/1/213800D9O7FUQDH83V62-2025-12-31-en/reports/213800D9O7FUQDH83V62-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/213800D9O7FUQDH83V62/2025-12-31/ESEF/FI/1/213800D9O7FUQDH83V62-2025-12-31-en.json
+- company: ISS
+  legal_name: ISS A/S
+  lei: 213800LEZA58SZNCBN19
+  group: eval
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/213800LEZA58SZNCBN19/2025-12-31/ESEF/DK/0/ISS-2025-12-31-en/reports/ISS-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/213800LEZA58SZNCBN19/2025-12-31/ESEF/DK/0/ISS-2025-12-31-en.json

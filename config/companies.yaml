@@ -1,12 +1,42 @@
-# search name: exact legal name on filings.xbrl.org (empty = none given)
-ASML: ASML Holding N.V.
-ASM International: ASM International N.V.
-STMicroelectronics: STMICROELECTRONICS N.V.
-BE Semi: BE Semiconductor Industries N.V.
+# Key = search name on filings.xbrl.org.
+# Value = either the exact legal name (old format, may be empty) or a mapping:
+#   legal_name: exact legal name (optional)
+#   group:      demo or eval (optional)
+#   subgroup:   peer group inside the demo set (optional)
+ASML:
+  legal_name: ASML Holding N.V.
+  group: demo
+  subgroup: equipment
+ASM International:
+  legal_name: ASM International N.V.
+  group: demo
+  subgroup: equipment
+BE Semi:
+  legal_name: BE Semiconductor Industries N.V.
+  group: demo
+  subgroup: equipment
+Nordic Semiconductor:
+  group: demo
+  subgroup: fabless
+STMicroelectronics:
+  legal_name: STMICROELECTRONICS N.V.
+  group: demo
+  subgroup: idm
+KONE:
+  legal_name: KONE OYJ
+  group: eval
+Metso:
+  group: eval
+Konecranes:
+  group: eval
+Valmet:
+  group: eval
+ISS:
+  legal_name: ISS A/S
+  group: eval
 Infineon: Infineon Technologies AG
 AIXTRON: AIXTRON SE
 SUSS MicroTec: SUSS MicroTec SE
-Nordic Semiconductor:
 Melexis:
 Soitec:
 Technoprobe:
