@@ -11,19 +11,19 @@
 #   "Balance sheet, p. 112: Non-current borrowings 1,234.5 + Current borrowings 56.7".
 
 - {company: asml, metric: shares, value: null, source: ""}
-- {company: asm_international, metric: shares, value: null, source: ""}
-- {company: be_semi, metric: shares, value: null, source: ""}
-- {company: nordic_semiconductor, metric: shares, value: null, source: ""}
-- {company: stmicroelectronics, metric: shares, value: null, source: ""}
-- {company: kone, metric: shares, value: null, source: ""}
+- {company: asm_international, metric: shares, value: 48881549, source: "p.46: 49,328,548 issued common shares minus 446,999 treasury shares; p.45 market capitalization based on 48,881,549 outstanding shares"}
+- {company: be_semi, metric: shares, value: 79281785, source: "Shareholder Information: number of ordinary shares net of shares held in treasury at year end 79,281,785 (81,146,738 issued minus 1,864,953 treasury)"}
+- {company: nordic_semiconductor, metric: shares, value: 199781600, source: "Annual report 2025 Financial statements, shareholder table: total shares outstanding 199 781 600; table date and treasury shares not verified"}
+- {company: stmicroelectronics, metric: shares, value: 888768150, source: "Major shareholders table: total common shares 911,281,918 minus treasury shares 22,513,768 (ST Holding 250,704,754 + public 638,063,396)"}
+- {company: kone, metric: shares, value: 517858622, source: "Board of Directors' Report, Shares and share capital: total shares 529,395,860 minus treasury shares 11,537,238 (market cap footnote confirms treasury shares are excluded)"}
 - {company: metso, metric: shares, value: null, source: ""}
 - {company: konecranes, metric: shares, value: null, source: ""}
 - {company: valmet, metric: shares, value: null, source: ""}
 - {company: iss, metric: shares, value: null, source: ""}
 
 - {company: asm_international, metric: debt, value: null, source: ""}
-- {company: kone, metric: debt, value: null, source: ""}
+- {company: stmicroelectronics, metric: debt, value: 2334000000, source: "Statement of financial position, USD: interest-bearing loans and borrowings non-current 1,032 + current 978; note 7.6.14.2 lease financial liabilities 324"}
+- {company: asml, metric: debt, value: 4642300000, source: "Balance sheet: long-term debt 2,709.0 + short-term borrowings and current portion 1,681.9; Note 14: lease liabilities current 60.8 + non-current 190.6 = 251.4 (presented within accrued and other liabilities)"}
+- {company: kone, metric: debt, value: 869700000, source: "Balance sheet: loans and other interest-bearing liabilities, non-current 514.6 + current 355.1 MEUR (these include lease liabilities 314.4 + 141.1)"}
 - {company: iss, metric: debt, value: null, source: ""}
 - {company: konecranes, metric: debt, value: null, source: ""}
-- {company: stmicroelectronics, metric: debt, value: null, source: ""}
-- {company: asml, metric: debt, value: null, source: ""}
