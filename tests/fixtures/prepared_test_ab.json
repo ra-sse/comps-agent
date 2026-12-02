@@ -1,0 +1,29 @@
+{
+ "company": "test_ab",
+ "sections": [
+  {
+   "id": "s0001",
+   "text": "Contents\nIncome statement | 112\nRevenue and operating profit | 5\nBalance sheet | 113"
+  },
+  {
+   "id": "s0002",
+   "text": "Segment table\nRevenue | 100 | 90\nOperating profit | 20 | 18\nGross profit | 40 | 35\nNet income | 15 | 12"
+  },
+  {
+   "id": "s0003",
+   "text": "Our people are our strength and 98% completed training.\nSales | 11,245.2 | 11,098.4"
+  },
+  {
+   "id": "s0004",
+   "text": "Opera ting income | 1,336.2 | 1,249.0\nFinance costs | - 49.7 | - 43.1\nProfit be fore tax | 1,326.8 | 1,254.1\nIncome tax | - 334.8 | - 293.1\nNe t income | 991.9 | 961.0"
+  },
+  {
+   "id": "s0005",
+   "text": "Revenue | 5 91,331 | 6 0 7,473\nCost of sales | 217,057 | 211,529\nGross profit | 374,274 | 395,944\nOperating profit | 173,056 | 195,591\nNet profit | 131,641 | 181,992"
+  },
+  {
+   "id": "s0006",
+   "text": "Revenue | 300 | 280\nCost of sales | 150 | 140\nGross profit | 150 | 140\nOperating profit | 60 | 55\nNet profit | 40 | 38"
+  }
+ ]
+}
