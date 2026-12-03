@@ -3,27 +3,27 @@
 # these cases never count towards the headline accuracy.
 #
 # Rules:
-# - value: full units, not scaled (EUR 1.2 million is 1200000); null until filled in.
+# - value: full units, not scaled (EUR 1.2 million is 1200000); null if not determinable from the report (see source)
 # - shares: number of shares outstanding at fiscal year end, excluding treasury shares.
 # - debt: current + non-current borrowings plus current + non-current lease liabilities,
 #   as on the balance sheet (the definition in the README).
 # - source: where in the report the value was found, with the line, e.g.
 #   "Balance sheet, p. 112: Non-current borrowings 1,234.5 + Current borrowings 56.7".
 
-- {company: asml, metric: shares, value: null, source: ""}
+- {company: asml, metric: shares, value: 385417665, source: "p. 84 (total issued 388,147,674 less treasury 2,730,009)"}
 - {company: asm_international, metric: shares, value: 48881549, source: "p.46: 49,328,548 issued common shares minus 446,999 treasury shares; p.45 market capitalization based on 48,881,549 outstanding shares"}
 - {company: be_semi, metric: shares, value: 79281785, source: "Shareholder Information: number of ordinary shares net of shares held in treasury at year end 79,281,785 (81,146,738 issued minus 1,864,953 treasury)"}
 - {company: nordic_semiconductor, metric: shares, value: 198287005, source: "Note 23 Shares outstanding, closing balance 31.12.2025: shares issued 199,781,600, shares outstanding 198,287,005 (the earlier shareholder table total 199,781,600 is the issued count)"}
 - {company: stmicroelectronics, metric: shares, value: 888768150, source: "Major shareholders table: total common shares 911,281,918 minus treasury shares 22,513,768 (ST Holding 250,704,754 + public 638,063,396)"}
 - {company: kone, metric: shares, value: 517858622, source: "Board of Directors' Report, Shares and share capital: total shares 529,395,860 minus treasury shares 11,537,238 (market cap footnote confirms treasury shares are excluded)"}
-- {company: metso, metric: shares, value: null, source: ""}
-- {company: konecranes, metric: shares, value: null, source: ""}
-- {company: valmet, metric: shares, value: null, source: ""}
-- {company: iss, metric: shares, value: null, source: ""}
+- {company: metso, metric: shares, value: 827760757, source: "p. 179 (outstanding shares at end of year)"}
+- {company: konecranes, metric: shares, value: 79214269, source: "p. 194 (total 79,221,906 less 7,637 held by Konecranes)"}
+- {company: valmet, metric: shares, value: 184232430, source: "p. 151 (shares outstanding at end of the period)"}
+- {company: iss, metric: shares, value: 161432938, source: "p. 142 (share capital 174,200,000 less treasury 12,767,062)"}
 
-- {company: asm_international, metric: debt, value: null, source: ""}
+- {company: asm_international, metric: debt, value: null, source: "not determinable: report states debt-free, no borrowings (note 17); current lease liabilities 13.9 (note 15); non-current lease part not separately disclosed (within other liabilities 64.0)"}
 - {company: stmicroelectronics, metric: debt, value: 2334000000, source: "Statement of financial position, USD: interest-bearing loans and borrowings non-current 1,032 + current 978; note 7.6.14.2 lease financial liabilities 324"}
 - {company: asml, metric: debt, value: 4642300000, source: "Balance sheet: long-term debt 2,709.0 + short-term borrowings and current portion 1,681.9; Note 14: lease liabilities current 60.8 + non-current 190.6 = 251.4 (presented within accrued and other liabilities)"}
 - {company: kone, metric: debt, value: 869700000, source: "Balance sheet: loans and other interest-bearing liabilities, non-current 514.6 + current 355.1 MEUR (these include lease liabilities 314.4 + 141.1)"}
-- {company: iss, metric: debt, value: null, source: ""}
-- {company: konecranes, metric: debt, value: null, source: ""}
+- {company: konecranes, metric: debt, value: 469900000, source: "note 27 (303.7 non-current + 166.2 current interest-bearing liabilities; lease liabilities 109.5 + 47.6 included)"}
+- {company: iss, metric: debt, value: 15077000000, source: "p. 144, note 4.2.1 (borrowings 15,077 DKKm; lease liabilities 2,308 included)"}
