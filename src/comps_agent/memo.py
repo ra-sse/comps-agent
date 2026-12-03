@@ -10,6 +10,11 @@ from comps_agent.verify import SCALE_FACTORS
 
 MULTIPLES = ["EV/Sales", "EV/EBITDA", "EV/EBIT"]
 UNIT_NAMES = {factor: name for name, factor in SCALE_FACTORS.items()}
+PRICE_NOTE = (
+    "Share prices are fetched with the prices command from external sources listed in "
+    "data/market.csv; they and the exchange rates are not verified against the annual reports, "
+    "except that the share prices of ASM International and BE Semi are cross-checked against them."
+)
 LIMITATIONS = [
     "The valuation date applies only to the share prices (market data date in the title); "
     "all other figures are from the annual report at the financial year end.",
@@ -89,11 +94,9 @@ def write_memo(
     if not flagged:
         lines.append(
             "All extracted inputs passed quote verification: each number appears in the quoted "
-            "report text. Share prices are fetched with the prices command from external "
-            "sources listed in data/market.csv; they and the exchange rates are not verified "
-            "against the annual reports, except that the share prices of ASM International and "
-            "BE Semi are cross-checked against them."
+            "report text."
         )
+    lines += ["", PRICE_NOTE]
     lines += ["", "## Limitations", *(f"- {text}" for text in LIMITATIONS)]
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text("\n".join(lines) + "\n")

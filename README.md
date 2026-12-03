@@ -118,8 +118,9 @@ The LLM provider (`anthropic`) and model (`claude-sonnet-5-5`) are set in [confi
 3. `locate.py`: finds the sections likely to hold each metric.
 4. `extract.py`: extracts the six metrics with the LLM, through `llm.py`.
 5. `verify.py`: checks each number against its quote and the cited section.
-6. `comps.py`: builds the comps workbook.
-7. `memo.py`: writes the memo.
+6. `prices.py`: fetches closing prices and the NOK/USD rate into `data/market.csv`.
+7. `comps.py`: builds the comps workbook.
+8. `memo.py`: writes the memo.
 
 The evaluation is in [eval/run_eval.py](eval/run_eval.py), with the accepted tags per metric in [eval/tag_map.yaml](eval/tag_map.yaml).
 

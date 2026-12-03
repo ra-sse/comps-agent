@@ -15,6 +15,11 @@ COMPANIES = [  # stored values, as LibreOffice leaves them after recalculation
     {"company": "Alpha", "subgroup": "fabless", "reporting currency": "EUR", "EV": 1234.56,
      "EV/Sales": 2.0, "EV/EBITDA": 8.26, "EV/EBIT": 10.0, "check": 0},
 ]
+PRICE_NOTE = (
+    "Share prices are fetched with the prices command from external sources listed in "
+    "data/market.csv; they and the exchange rates are not verified against the annual reports, "
+    "except that the share prices of ASM International and BE Semi are cross-checked against them."
+)
 STATS = [{"company": "median (all)", "EV/Sales": 2.58, "EV/EBITDA": 10.145, "EV/EBIT": 10.0}]
 
 
@@ -54,6 +59,7 @@ def test_memo_shows_workbook_values_sources_and_checks(tmp_path):
     assert "- Beta: revenue s0005; debt s0006, s0007" in memo
     assert "- Beta (check 1): debt number_not_in_quote" in memo
     assert "passed quote verification" not in memo
+    assert f"debt number_not_in_quote\n\n{PRICE_NOTE}\n" in memo
     assert len(memo.splitlines()) <= 45
 
 
@@ -63,8 +69,5 @@ def test_memo_without_flags_says_all_verified(tmp_path):
     memo = memo_for(tmp_path, inputs, companies)
     assert (
         "## Checks\nAll extracted inputs passed quote verification: each number appears in the "
-        "quoted report text. Share prices are fetched with the prices command from external "
-        "sources listed in data/market.csv; they and the exchange rates are not verified "
-        "against the annual reports, except that the share prices of ASM International and "
-        "BE Semi are cross-checked against them.\n"
+        f"quoted report text.\n\n{PRICE_NOTE}\n"
     ) in memo
