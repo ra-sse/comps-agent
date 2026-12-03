@@ -56,7 +56,7 @@ Companies also tag many of the figures in their reports with standard labels tha
 | v2 | 44/44 (100%) | 5/8 (62%) | 8 | [report_v2.md](eval/report_v2.md) |
 | v3 | 44/44 (100%) | 8/8 (100%) | 8 | [report.md](eval/report.md) |
 
-The manual reference is a second check made by reading the reports by hand; it has 8 of 16 cases filled and 8 pending ([eval/manual_reference.yaml](eval/manual_reference.yaml)). The reference changed between these reports (the ASM International debt case went back to pending after v1, and the Nordic Semiconductor share count was corrected after v2), so its columns are not a like-for-like comparison.
+The manual reference is a second check made by reading the reports by hand; it has 8 of 16 cases filled and 8 pending ([eval/manual_reference.yaml](eval/manual_reference.yaml)). The reference changed between these reports (the ASM International debt case went back to pending after v1, and the Nordic Semiconductor share count was corrected after v2, because the first manual value was the number of issued shares, and was changed to the number of outstanding shares after checking Note 23, Shares outstanding), so its columns are not a like-for-like comparison.
 
 What the result does **not** prove:
 
@@ -102,6 +102,9 @@ What the result does **not** prove:
 - **LLM:** large language model, the kind of AI model that reads the report text here.
 - **lease liabilities:** the amount a company owes for assets it rents, such as buildings.
 - **in-sample:** measured on the same cases that were used to improve the method.
+- **equipment:** a subgroup label in the example table; makers of semiconductor manufacturing equipment.
+- **fabless:** a subgroup label in the example table; a company that designs chips but has them made by others.
+- **idm:** a subgroup label in the example table; a company that designs and manufactures its own chips.
 
 ## Technical details
 <details>
