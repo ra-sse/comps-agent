@@ -89,8 +89,10 @@ def write_memo(
     if not flagged:
         lines.append(
             "All extracted inputs passed quote verification: each number appears in the quoted "
-            "report text. Share prices are entered by hand; their sources are listed in "
-            "data/market.csv."
+            "report text. Share prices are fetched with the prices command from external "
+            "sources listed in data/market.csv; they and the exchange rates are not verified "
+            "against the annual reports, except that the share prices of ASM International and "
+            "BE Semi are cross-checked against them."
         )
     lines += ["", "## Limitations", *(f"- {text}" for text in LIMITATIONS)]
     output_path.parent.mkdir(parents=True, exist_ok=True)

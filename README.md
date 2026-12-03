@@ -26,7 +26,7 @@ The table is taken from [examples/memo.md](examples/memo.md); the workbook behin
 
 EV (enterprise value) is the market value of the shares plus debt minus cash. A "multiple" divides it by a yearly figure: ASML's EV/EBITDA of 25.7x means the company is valued at 25.7 times its yearly operating cash earnings (EBITDA: operating profit before depreciation and amortisation). The median is the middle value of a group.
 
-Share prices were entered by hand (see [data/market.csv](data/market.csv)).
+Share prices are fetched with the `prices` command; their sources are in [data/market.csv](data/market.csv).
 
 ## Example extraction
 ASML's revenue as stored in `data/verified/asml.json`. That folder is produced by running the tool and is not committed; the same figure and quote are in the `Inputs` sheet of [examples/comps.xlsx](examples/comps.xlsx).
@@ -165,7 +165,7 @@ make eval   # needs verified output for all ten companies; overwrites eval/repor
 
 Companies and pinned filings are listed in [config/](config/).
 
-- `comps` needs [data/market.csv](data/market.csv) filled in by hand: one row per demo company, with the columns `company`, `price`, `currency`, `fx_to_reporting` (converts the price currency into the reporting currency), `date` and `source`.
+- `comps` reads [data/market.csv](data/market.csv), which `prices` writes for the companies in [config/tickers.yaml](config/tickers.yaml): one row per demo company, with the columns `company`, `price`, `currency`, `fx_to_reporting` (converts the price currency into the reporting currency), `date` and `source`.
 - `data/raw`, `data/prepared`, `data/located`, `data/extracted`, `data/verified`, `data/cache` and `output` are not committed, so running `extract` uses API credits.
 - The model and provider come from [config/llm.yaml](config/llm.yaml).
 

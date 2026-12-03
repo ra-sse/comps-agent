@@ -22,7 +22,7 @@ Money is in millions of each company's reporting currency.
 - STMicroelectronics: revenue s0144; ebit s0144; depreciation_amortisation s0145; cash s0144; debt s0144, s0145, s0164; shares s0137
 
 ## Checks
-All extracted inputs passed quote verification: each number appears in the quoted report text. Share prices are entered by hand; their sources are listed in data/market.csv.
+All extracted inputs passed quote verification: each number appears in the quoted report text. Share prices are fetched with the prices command from external sources listed in data/market.csv; they and the exchange rates are not verified against the annual reports, except that the share prices of ASM International and BE Semi are cross-checked against them.
 
 ## Limitations
 - The valuation date applies only to the share prices (market data date in the title); all other figures are from the annual report at the financial year end.

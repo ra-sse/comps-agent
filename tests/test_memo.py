@@ -63,6 +63,8 @@ def test_memo_without_flags_says_all_verified(tmp_path):
     memo = memo_for(tmp_path, inputs, companies)
     assert (
         "## Checks\nAll extracted inputs passed quote verification: each number appears in the "
-        "quoted report text. Share prices are entered by hand; their sources are listed in "
-        "data/market.csv.\n"
+        "quoted report text. Share prices are fetched with the prices command from external "
+        "sources listed in data/market.csv; they and the exchange rates are not verified "
+        "against the annual reports, except that the share prices of ASM International and "
+        "BE Semi are cross-checked against them.\n"
     ) in memo
