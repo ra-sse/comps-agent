@@ -71,7 +71,7 @@ What the result does **not** prove:
 - **Debt is a chosen definition.** It means borrowings plus lease liabilities wherever disclosed. For ASM International the non-current lease part comes from a table of future contractual payments, treated here as undiscounted (not reduced to today's value), and cannot be verified against a balance sheet line.
 - **Cash is narrow.** Net debt (debt minus cash) subtracts cash and cash equivalents only, not short-term investments or deposits.
 - **Few peers.** Only the equipment group has more than one company, so it is the only group with its own median; the other median covers all companies.
-- **Share prices are manual.** Their sources are in [data/market.csv](data/market.csv). The prices for ASM International and BE Semi come from the companies' annual reports; BE Semi's was checked against Yahoo Finance and ASM International's against its reported year-end market capitalisation (total value of its shares).
+- **Share prices come from outside the reports.** They are fetched from Yahoo Finance's unofficial chart endpoint, which can change without notice, and exchange rates from Norges Bank. The prices for ASM International and BE Semi are cross-checked against their annual reports. Sources are in [data/market.csv](data/market.csv).
 - **No forecasts.** It uses reported figures of the last financial year and share prices at the market data date.
 - **Narrow coverage.** Only companies that report under IFRS (international accounting rules), in English, are covered.
 
@@ -150,6 +150,7 @@ for company in asml asm_international be_semi nordic_semiconductor stmicroelectr
   uv run comps-agent verify "$company"
 done
 
+uv run comps-agent prices --date 2025-12-31   # writes data/market.csv
 uv run comps-agent comps   # writes output/comps.xlsx
 uv run comps-agent memo    # writes output/memo.md
 ```

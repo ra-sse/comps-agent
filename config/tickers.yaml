@@ -1,0 +1,27 @@
+# One entry per demo company, used by the prices command.
+# company: exactly as in data/market.csv
+# report_price (optional): hand-entered year-end price from the annual report, used as a cross-check
+- company: ASML
+  yahoo_symbol: ASML.AS
+  price_currency: EUR
+  reporting_currency: EUR
+- company: ASM International
+  yahoo_symbol: ASM.AS
+  price_currency: EUR
+  reporting_currency: EUR
+  report_price: 517.6
+  report_price_source: "annual report 2025, p. 45"
+- company: BE Semi
+  yahoo_symbol: BESI.AS
+  price_currency: EUR
+  reporting_currency: EUR
+  report_price: 133.75
+  report_price_source: "annual report 2025, p. 157"
+- company: Nordic Semiconductor
+  yahoo_symbol: NOD.OL
+  price_currency: NOK
+  reporting_currency: USD
+- company: STMicroelectronics
+  yahoo_symbol: STM
+  price_currency: USD
+  reporting_currency: USD
