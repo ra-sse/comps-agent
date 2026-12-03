@@ -4,15 +4,15 @@ Money is in millions of each company's reporting currency.
 
 | company | subgroup | EV | EV/Sales | EV/EBITDA | EV/EBIT |
 |---|---|---:|---:|---:|---:|
-| ASML | equipment | EUR 404,069.2 | 12.4x | 30.0x | 33.5x |
+| ASML | equipment | EUR 346,850.1 | 10.6x | 25.7x | 28.8x |
 | ASM International | equipment | EUR 24,307.7 | 7.7x | 20.6x | 25.9x |
 | BE Semi | equipment | EUR 10,752.2 | 18.2x | 52.0x | 62.1x |
-| Nordic Semiconductor | fabless | USD 2,482.0 | 3.7x | 37.5x | 107.0x |
+| Nordic Semiconductor | fabless | USD 2,481.9 | 3.7x | 37.5x | 107.0x |
 | STMicroelectronics | idm | USD 22,551.6 | 1.9x | 9.2x | 70.5x |
-| median (all) |  |  | 7.7x | 30.0x | 62.1x |
-| mean (all) |  |  | 8.8x | 29.8x | 59.8x |
-| median (equipment) |  |  | 12.4x | 30.0x | 33.5x |
-| mean (equipment) |  |  | 12.7x | 34.2x | 40.5x |
+| median (all) |  |  | 7.7x | 25.7x | 62.1x |
+| mean (all) |  |  | 8.4x | 29.0x | 58.9x |
+| median (equipment) |  |  | 10.6x | 25.7x | 28.8x |
+| mean (equipment) |  |  | 12.2x | 32.8x | 38.9x |
 
 ## Sources (section ids of the annual report)
 - ASML: revenue s0180; ebit s0180; depreciation_amortisation s0182; cash s0181; debt s0181, s0195; shares s0207

@@ -1,6 +1,6 @@
 company,price,currency,fx_to_reporting,date,source
-ASML,1069.86,EUR,1,2025-12-31,"Yahoo Finance (Euronext Amsterdam), close"
-ASM International,517.6,EUR,1,2025-12-31,"annual report 2025, p. 45"
-BE Semi,133.75,EUR,1,2025-12-31,"annual report 2025, p. 157; Yahoo Finance (Euronext Amsterdam), close"
-Nordic Semiconductor,133.3,NOK,0.099417,2025-12-30,"Yahoo Finance (Oslo Bors), close; Norges Bank USD/NOK 10.0587 (30.12.2025)"
-STMicroelectronics,25.94,USD,1,2025-12-31,"financialcontent.com (NYSE), close"
+ASML,921.4,EUR,1,2025-12-31,"Yahoo Finance (ASML.AS), close"
+ASM International,517.6,EUR,1,2025-12-31,"Yahoo Finance (ASM.AS), close"
+BE Semi,133.75,EUR,1,2025-12-31,"Yahoo Finance (BESI.AS), close"
+Nordic Semiconductor,133.3,NOK,0.099416,2025-12-30,"Yahoo Finance (NOD.OL), close; Norges Bank USD/NOK 10.0587 (2025-12-30)"
+STMicroelectronics,25.94,USD,1,2025-12-31,"Yahoo Finance (STM), close"

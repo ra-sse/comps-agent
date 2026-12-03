@@ -16,15 +16,15 @@ The table is taken from [examples/memo.md](examples/memo.md); the workbook behin
 
 | company | subgroup | EV | EV/Sales | EV/EBITDA | EV/EBIT |
 |---|---|---:|---:|---:|---:|
-| ASML | equipment | EUR 404,069.2 | 12.4x | 30.0x | 33.5x |
+| ASML | equipment | EUR 346,850.1 | 10.6x | 25.7x | 28.8x |
 | ASM International | equipment | EUR 24,307.7 | 7.7x | 20.6x | 25.9x |
 | BE Semi | equipment | EUR 10,752.2 | 18.2x | 52.0x | 62.1x |
-| Nordic Semiconductor | fabless | USD 2,482.0 | 3.7x | 37.5x | 107.0x |
+| Nordic Semiconductor | fabless | USD 2,481.9 | 3.7x | 37.5x | 107.0x |
 | STMicroelectronics | idm | USD 22,551.6 | 1.9x | 9.2x | 70.5x |
-| median (all) |  |  | 7.7x | 30.0x | 62.1x |
-| median (equipment) |  |  | 12.4x | 30.0x | 33.5x |
+| median (all) |  |  | 7.7x | 25.7x | 62.1x |
+| median (equipment) |  |  | 10.6x | 25.7x | 28.8x |
 
-EV (enterprise value) is the market value of the shares plus debt minus cash. A "multiple" divides it by a yearly figure: ASML's EV/EBITDA of 30.0x means the company is valued at 30 times its yearly operating cash earnings (EBITDA: operating profit before depreciation and amortisation). The median is the middle value of a group.
+EV (enterprise value) is the market value of the shares plus debt minus cash. A "multiple" divides it by a yearly figure: ASML's EV/EBITDA of 25.7x means the company is valued at 25.7 times its yearly operating cash earnings (EBITDA: operating profit before depreciation and amortisation). The median is the middle value of a group.
 
 Share prices were entered by hand (see [data/market.csv](data/market.csv)).
 
