@@ -1,6 +1,6 @@
 # Extraction evaluation
 
-- date: 2026-12-02
+- date: 2026-12-04
 - provider: anthropic
 - model: claude-sonnet-5-5
 - prompt version: v3
@@ -38,11 +38,12 @@ Accuracy counts only cases with a full reference (tolerance ±0.5%). Unit errors
 ## Debt with a partial reference (not in the headline)
 
 Borrowings or lease liabilities are not tagged, so the reference may be incomplete.
+Here the tag reference covers borrowings only (leases are not tagged), so differences are expected; the manual reference below checks the full definition.
 
 | company | metric | extracted | reference | concept | result |
 | --- | --- | --- | --- | --- | --- |
-| asml | debt | 4,642,300,000 | 4,390,900,000 | ifrs-full:LongtermBorrowings + ifrs-full:CurrentPortionOfLongtermBorrowings | wrong |
-| stmicroelectronics | debt | 2,334,000,000 | 2,010,000,000 | ifrs-full:LongtermBorrowings + ifrs-full:CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings | wrong |
+| asml | debt | 4,642,300,000 | 4,390,900,000 | ifrs-full:LongtermBorrowings + ifrs-full:CurrentPortionOfLongtermBorrowings | differs |
+| stmicroelectronics | debt | 2,334,000,000 | 2,010,000,000 | ifrs-full:LongtermBorrowings + ifrs-full:CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings | differs |
 | konecranes | debt | 469,900,000 | 469,900,000 | ifrs-full:LongtermBorrowings + ifrs-full:ShorttermBorrowings | correct |
 | iss | debt | 15,077,000,000 | 15,077,000,000 | ifrs-full:LongtermBorrowings + ifrs-full:ShorttermBorrowings | correct |
 
@@ -137,23 +138,23 @@ Borrowings or lease liabilities are not tagged, so the reference may be incomple
 
 Values read by hand from the reports (eval/manual_reference.yaml), compared as absolute values with ±0.5% tolerance.
 
-**Manual reference accuracy: 8/8 (100%)** (8 pending)
+**Manual reference accuracy: 15/15 (100%)** (1 not determinable)
 
 | company | metric | extracted | manual | result | source |
 | --- | --- | --- | --- | --- | --- |
-| asml | shares | 385,417,665 | – | pending |  |
+| asml | shares | 385,417,665 | 385,417,665 | correct | p. 84 (total issued 388,147,674 less treasury 2,730,009) |
 | asm_international | shares | 48,881,549 | 48,881,549 | correct | p.46: 49,328,548 issued common shares minus 446,999 treasury shares; p.45 market capitalization based on 48,881,549 outstanding shares |
 | be_semi | shares | 79,281,785 | 79,281,785 | correct | Shareholder Information: number of ordinary shares net of shares held in treasury at year end 79,281,785 (81,146,738 issued minus 1,864,953 treasury) |
 | nordic_semiconductor | shares | 198,287,005 | 198,287,005 | correct | Note 23 Shares outstanding, closing balance 31.12.2025: shares issued 199,781,600, shares outstanding 198,287,005 (the earlier shareholder table total 199,781,600 is the issued count) |
 | stmicroelectronics | shares | 888,768,152 | 888,768,150 | correct | Major shareholders table: total common shares 911,281,918 minus treasury shares 22,513,768 (ST Holding 250,704,754 + public 638,063,396) |
 | kone | shares | 517,858,622 | 517,858,622 | correct | Board of Directors' Report, Shares and share capital: total shares 529,395,860 minus treasury shares 11,537,238 (market cap footnote confirms treasury shares are excluded) |
-| metso | shares | 827,760,757 | – | pending |  |
-| konecranes | shares | 79,214,269 | – | pending |  |
-| valmet | shares | 184,232,430 | – | pending |  |
-| iss | shares | 161,432,938 | – | pending |  |
-| asm_international | debt | 33,500,000 | – | pending |  |
+| metso | shares | 827,760,757 | 827,760,757 | correct | p. 179 (outstanding shares at end of year) |
+| konecranes | shares | 79,214,269 | 79,214,269 | correct | p. 194 (total 79,221,906 less 7,637 held by Konecranes) |
+| valmet | shares | 184,232,430 | 184,232,430 | correct | p. 151 (shares outstanding at end of the period) |
+| iss | shares | 161,432,938 | 161,432,938 | correct | p. 142 (share capital 174,200,000 less treasury 12,767,062) |
+| asm_international | debt | 33,500,000 | – | not determinable | not determinable exactly: report states debt-free, no borrowings (note 17); current lease liabilities 13.9 (note 15); non-current lease liabilities only as 19.6 in the contractual obligations table (undiscounted, MD&A), carrying amount not disclosed (within other liabilities 64.0); total at most 33.5 |
 | stmicroelectronics | debt | 2,334,000,000 | 2,334,000,000 | correct | Statement of financial position, USD: interest-bearing loans and borrowings non-current 1,032 + current 978; note 7.6.14.2 lease financial liabilities 324 |
 | asml | debt | 4,642,300,000 | 4,642,300,000 | correct | Balance sheet: long-term debt 2,709.0 + short-term borrowings and current portion 1,681.9; Note 14: lease liabilities current 60.8 + non-current 190.6 = 251.4 (presented within accrued and other liabilities) |
 | kone | debt | 869,700,000 | 869,700,000 | correct | Balance sheet: loans and other interest-bearing liabilities, non-current 514.6 + current 355.1 MEUR (these include lease liabilities 314.4 + 141.1) |
-| iss | debt | 15,077,000,000 | – | pending |  |
-| konecranes | debt | 469,900,000 | – | pending |  |
+| konecranes | debt | 469,900,000 | 469,900,000 | correct | note 27 (303.7 non-current + 166.2 current interest-bearing liabilities; lease liabilities 109.5 + 47.6 included) |
+| iss | debt | 15,077,000,000 | 15,077,000,000 | correct | p. 144, note 4.2.1 (borrowings 15,077 DKKm; lease liabilities 2,308 included) |

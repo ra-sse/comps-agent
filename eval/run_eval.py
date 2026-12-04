@@ -93,12 +93,12 @@ def headline(rows: list[dict]) -> list[dict]:
 
 
 def manual_cases(entries: list[dict], rows: list[dict]) -> list[dict]:
-    """Each manual entry with the extracted value and a verdict; 'pending' if value is null."""
+    """Each manual entry with the extracted value; 'not determinable' if its value is null."""
     extracted = {(r["company"], r["metric"]): r["extracted"] for r in rows}
     cases = []
     for e in entries:
         value = extracted[(e["company"], e["metric"])]
-        result = "pending" if e["value"] is None else judge(value, abs(e["value"]))
+        result = "not determinable" if e["value"] is None else judge(value, abs(e["value"]))
         cases.append({**e, "extracted": value, "result": result})
     return cases
 
@@ -135,12 +135,19 @@ def case(r: dict) -> list[str]:
             ref["concept"], r["result"]]
 
 
+def partial_case(r: dict) -> list[str]:
+    """Like case(), but 'differs' instead of 'wrong': a partial reference cannot prove an error."""
+    *cells, result = case(r)
+    return [*cells, "differs" if result == "wrong" else result]
+
+
 def render(rows: list[dict], manual: list[dict], provider: str, model: str, today: str) -> str:
     stat_header = ["accuracy", "unit errors", "citation validity", "coverage"]
     case_header = ["company", "metric", "extracted", "reference", "concept", "result"]
     companies = sorted({r["company"] for r in rows})
-    judged = [m for m in manual if m["result"] != "pending"]
+    judged = [m for m in manual if m["result"] != "not determinable"]
     manual_accuracy = share(sum(m["result"] == "correct" for m in judged), len(judged))
+    undetermined = len(manual) - len(judged)
     lines = [
         "# Extraction evaluation", "",
         f"- date: {today}", f"- provider: {provider}", f"- model: {model}",
@@ -157,8 +164,10 @@ def render(rows: list[dict], manual: list[dict], provider: str, model: str, toda
         *table(["company", *stat_header], [[c, *stats([r for r in rows if r["company"] == c])]
                                             for c in companies]),
         "## Debt with a partial reference (not in the headline)", "",
-        "Borrowings or lease liabilities are not tagged, so the reference may be incomplete.", "",
-        *table(case_header, [case(r) for r in rows
+        "Borrowings or lease liabilities are not tagged, so the reference may be incomplete.",
+        "Here the tag reference covers borrowings only (leases are not tagged), so differences "
+        "are expected; the manual reference below checks the full definition.", "",
+        *table(case_header, [partial_case(r) for r in rows
                              if r["reference"] and r["reference"]["quality"] == "partial"]),
         "## Wrong cases", "",
         *table(case_header, [case(r) for r in headline(rows) if r["result"] != "correct"]),
@@ -171,7 +180,7 @@ def render(rows: list[dict], manual: list[dict], provider: str, model: str, toda
         "## Manual reference (not in the headline)", "",
         "Values read by hand from the reports (eval/manual_reference.yaml), compared as "
         "absolute values with ±0.5% tolerance.", "",
-        f"**Manual reference accuracy: {manual_accuracy}** ({len(manual) - len(judged)} pending)",
+        f"**Manual reference accuracy: {manual_accuracy}** ({undetermined} not determinable)",
         "",
         *table(["company", "metric", "extracted", "manual", "result", "source"],
                [[m["company"], m["metric"], number(m["extracted"]), number(m["value"]),
