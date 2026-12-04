@@ -1,0 +1,18 @@
+# Reference values read by hand from the annual reports of the hold-out companies. Used by
+# eval/run_holdout.py in the "Manual reference" section of eval/holdout_report.md only;
+# these cases never count towards the hold-out accuracy.
+#
+# Rules:
+# - value: full units, not scaled (EUR 1.2 million is 1200000); null until filled in
+# - shares: number of shares outstanding at fiscal year end, excluding treasury shares.
+# - debt: current + non-current borrowings plus current + non-current lease liabilities,
+#   as on the balance sheet (the definition in the README).
+# - source: where in the report the value was found, with the line, e.g.
+#   "Balance sheet, p. 112: Non-current borrowings 1,234.5 + Current borrowings 56.7".
+
+- {company: carlsberg, metric: shares, value: null, source: ""}
+- {company: carlsberg, metric: debt, value: null, source: ""}
+- {company: neste, metric: shares, value: null, source: ""}
+- {company: neste, metric: debt, value: null, source: ""}
+- {company: upm, metric: shares, value: null, source: ""}
+- {company: upm, metric: debt, value: null, source: ""}
