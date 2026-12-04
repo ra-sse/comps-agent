@@ -48,15 +48,17 @@ The value is stored as printed, `scale` says it is in millions, `section_id` nam
 ## How accurate is it?
 Companies also tag many of the figures in their reports with standard labels that computers can read. These tags serve as an answer key that the tool never sees. A figure counts as correct if it is within 0.5% of the tagged value.
 
-**Headline result: 44/44 (100%)** of the figures with a complete answer in the tags were correct, across ten companies ([eval/report.md](eval/report.md), prompt version v3, evaluated 2026-12-02). Figures with no matching tag, or with possibly incomplete debt tags, are not counted. In two of the latter, ASML and STMicroelectronics debt, the extracted value differs from the partial tags and matches the manual reference described below.
+**Headline result: 44/44 (100%)** of the figures with a complete answer in the tags were correct, across ten companies ([eval/report.md](eval/report.md), prompt version v3, evaluated 2026-12-04). Figures with no matching tag, or with possibly incomplete debt tags, are not counted. In two of the latter, ASML and STMicroelectronics debt, the extracted value differs from the partial tags and matches the manual reference described below.
 
 | prompt version (instructions to the model) | headline accuracy (tags) | manual reference accuracy | manual cases pending | report |
 |---|---|---|---:|---|
 | v1 (baseline) | 43/44 (98%) | 5/9 (56%) | 7 | [report_v1.md](eval/report_v1.md) |
 | v2 | 44/44 (100%) | 5/8 (62%) | 8 | [report_v2.md](eval/report_v2.md) |
-| v3 | 44/44 (100%) | 8/8 (100%) | 8 | [report.md](eval/report.md) |
+| v3 | 44/44 (100%) | 15/15 (100%) | 0 (1 not determinable) | [report.md](eval/report.md) |
 
-The manual reference is a second check made by reading the reports by hand; it has 8 of 16 cases filled and 8 pending ([eval/manual_reference.yaml](eval/manual_reference.yaml)). The reference changed between these reports (the ASM International debt case went back to pending after v1, and the Nordic Semiconductor share count was corrected after v2, because the first manual value was the number of issued shares, and was changed to the number of outstanding shares after checking Note 23, Shares outstanding), so its columns are not a like-for-like comparison.
+The manual reference is a second check made by reading the reports by hand; 15 of its 16 cases are filled and all 15 match the extracted value; 1 is not determinable ([eval/manual_reference.yaml](eval/manual_reference.yaml)). The reference changed between these reports (the ASM International debt case went back to pending after v1, and the Nordic Semiconductor share count was corrected after v2, because the first manual value was the number of issued shares, and was changed to the number of outstanding shares after checking Note 23, Shares outstanding), so its columns are not a like-for-like comparison.
+
+The case that is not determinable is ASM International's debt: the report states that the company is debt-free and discloses only the current lease liability of EUR 13.9 million and non-current lease obligations of EUR 19.6 million as undiscounted contractual obligations, with no carrying amount. The extracted EUR 33.5 million is therefore an upper bound, under 0.15% of ASM International's enterprise value. 7 of the 15 values were filled in by hand after prompt v3 was frozen and v3 matched all 7; the companies were still part of earlier tuning on other metrics, so this is not a hold-out test.
 
 What the result does **not** prove:
 
@@ -67,7 +69,7 @@ What the result does **not** prove:
 
 ## What it does not do
 - **No independent test.** Versions v2 and v3 were tuned on the cases they are measured on (in-sample). No companies were held back for a fresh test (a hold-out set).
-- **Manual check unfinished.** The manual reference is only partly filled.
+- **Manual check has one gap.** ASM International's debt cannot be determined exactly from the report.
 - **Debt is a chosen definition.** It means borrowings plus lease liabilities wherever disclosed. For ASM International the non-current lease part comes from a table of future contractual payments, treated here as undiscounted (not reduced to today's value), and cannot be verified against a balance sheet line.
 - **Cash is narrow.** Net debt (debt minus cash) subtracts cash and cash equivalents only, not short-term investments or deposits.
 - **Few peers.** Only the equipment group has more than one company, so it is the only group with its own median; the other median covers all companies.
