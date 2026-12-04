@@ -68,7 +68,7 @@ What the result does **not** prove:
 - Passing the quote check shows that a number is printed in the report, not that it is the right line or year.
 
 ## Hold-out test
-Three companies not used in tuning, Carlsberg (beverages), Neste (energy) and UPM (forest industry), were run once with prompt v3 frozen; the repository tag `pre-holdout` marks the frozen state. They were chosen on availability of an English ESEF report, not on content. The located text was inspected for layout only and nothing was changed.
+Three companies not used in tuning, Carlsberg (beverages), Neste (energy) and UPM (forest industry), were run once with prompt v3 frozen; the repository tag `pre-holdout` marks the frozen state. They were chosen before any extraction, on the availability of an English ESEF report on filings.xbrl.org and on the author's familiarity with the companies, not on how their reports read. The located text was inspected for layout only and nothing was changed.
 
 - **Tags:** 11/11 figures with a complete tag reference were correct (revenue, EBIT, depreciation and amortisation, cash). Carlsberg's EBIT has no tag reference and is not counted.
 - **Quote check:** all 22 extracted components passed.
@@ -84,7 +84,7 @@ The full results are in [eval/holdout_report.md](eval/holdout_report.md).
 - **Few peers.** Only the equipment group has more than one company, so it is the only group with its own median; the other median covers all companies.
 - **Share prices come from outside the reports.** They are fetched from Yahoo Finance's unofficial chart endpoint, which can change without notice, and exchange rates from Norges Bank. The prices for ASM International and BE Semi are cross-checked against their annual reports. Sources are in [data/market.csv](data/market.csv).
 - **No forecasts.** It uses reported figures of the last financial year and share prices at the market data date.
-- **Narrow coverage.** Only companies that report under IFRS (international accounting rules), in English, are covered.
+- **Narrow coverage.** Only companies that report under IFRS (international accounting rules), in English, with a report on filings.xbrl.org, are covered.
 
 ## Skills shown
 **Finance**
@@ -134,7 +134,7 @@ The LLM provider (`anthropic`) and model (`claude-sonnet-5-5`) are set in [confi
 7. `comps.py`: builds the comps workbook.
 8. `memo.py`: writes the memo.
 
-The evaluation is in [eval/run_eval.py](eval/run_eval.py), with the accepted tags per metric in [eval/tag_map.yaml](eval/tag_map.yaml).
+The evaluation is in [eval/run_eval.py](eval/run_eval.py), with the accepted tags per metric in [eval/tag_map.yaml](eval/tag_map.yaml). The hold-out evaluation is in [eval/run_holdout.py](eval/run_holdout.py); it reuses the same scoring and tag map.
 
 ### Design decisions
 - The LLM never does arithmetic: it returns components and code sums them.
@@ -168,12 +168,13 @@ uv run comps-agent comps   # writes output/comps.xlsx
 uv run comps-agent memo    # writes output/memo.md
 ```
 
-The first five companies in the loop are the demo set used in the workbook; the other five are used only in the evaluation.
+The first five companies in the loop are the demo set used in the workbook; the other five are used only in the evaluation. The hold-out companies carlsberg, neste and upm are processed the same way (fetch, prepare and locate already include them; run extract and verify for each one) and are used only by `make eval-holdout`.
 
 ```sh
 make test   # unit tests
 make lint   # ruff
 make eval   # needs verified output for all ten companies; overwrites eval/report.md
+make eval-holdout   # needs verified output for carlsberg, neste and upm; writes eval/holdout_report.md
 ```
 
 Companies and pinned filings are listed in [config/](config/).
