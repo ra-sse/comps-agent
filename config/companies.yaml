@@ -1,7 +1,7 @@
 # Key = search name on filings.xbrl.org.
 # Value = either the exact legal name (old format, may be empty) or a mapping:
 #   legal_name: exact legal name (optional)
-#   group:      demo or eval (optional)
+#   group:      demo, eval or holdout (optional)
 #   subgroup:   peer group inside the demo set (optional)
 ASML:
   legal_name: ASML Holding N.V.
@@ -34,6 +34,15 @@ Valmet:
 ISS:
   legal_name: ISS A/S
   group: eval
+Carlsberg:
+  legal_name: CARLSBERG A/S
+  group: holdout
+Neste:
+  legal_name: Neste Oyj
+  group: holdout
+UPM:
+  legal_name: UPM-KYMMENE OYJ
+  group: holdout
 Infineon: Infineon Technologies AG
 AIXTRON: AIXTRON SE
 SUSS MicroTec: SUSS MicroTec SE

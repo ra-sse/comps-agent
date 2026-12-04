@@ -2,7 +2,15 @@ from pathlib import Path
 
 import pytest
 
-from eval.run_eval import headline, judge, load_tagged, manual_cases, reference, render
+from eval.run_eval import (
+    headline,
+    judge,
+    load_tagged,
+    manual_cases,
+    reference,
+    render,
+    report_filings,
+)
 
 FIXTURE = Path(__file__).parent / "fixtures" / "xbrl_test_ab.json"
 REVENUE = {"any_of": ["ifrs-full:Revenue", "ifrs-full:RevenueFromContractsWithCustomers"]}
@@ -75,3 +83,8 @@ def test_report_wording_for_partial_debt_and_not_determinable_manual_cases():
     assert "| wrong |" in report.split("## Wrong cases")[1]
     assert "**Headline accuracy: 0/1 (0%)**" in report
     assert "**Manual reference accuracy: 1/1 (100%)** (1 not determinable)" in report
+
+
+def test_holdout_filings_are_left_out_of_the_report():
+    pinned = [{"company": name, "group": name} for name in ("demo", "eval", "holdout")]
+    assert [e["company"] for e in report_filings(pinned)] == ["demo", "eval"]

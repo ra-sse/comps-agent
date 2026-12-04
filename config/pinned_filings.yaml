@@ -98,3 +98,33 @@
   standard: ifrs-full
   xhtml_url: https://filings.xbrl.org/213800LEZA58SZNCBN19/2025-12-31/ESEF/DK/0/ISS-2025-12-31-en/reports/ISS-2025-12-31-en.xhtml
   json_url: https://filings.xbrl.org/213800LEZA58SZNCBN19/2025-12-31/ESEF/DK/0/ISS-2025-12-31-en.json
+- company: Carlsberg
+  legal_name: CARLSBERG A/S
+  lei: 5299001O0WJQYB5GYZ19
+  group: holdout
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/5299001O0WJQYB5GYZ19/2025-12-31/ESEF/DK/0/Carlsberg-2025-12-31-en/reports/Carlsberg-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/5299001O0WJQYB5GYZ19/2025-12-31/ESEF/DK/0/Carlsberg-2025-12-31-en.json
+- company: Neste
+  legal_name: Neste Oyj
+  lei: 5493009GY1X8GQ66AM14
+  group: holdout
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/5493009GY1X8GQ66AM14/2025-12-31/ESEF/FI/0/5493009GY1X8GQ66AM14-2025-12-31-1-en/reports/5493009GY1X8GQ66AM14-2025-12-31-1-en.xhtml
+  json_url: https://filings.xbrl.org/5493009GY1X8GQ66AM14/2025-12-31/ESEF/FI/0/5493009GY1X8GQ66AM14-2025-12-31-1-en.json
+- company: UPM
+  legal_name: UPM-KYMMENE OYJ
+  lei: 213800EC6PW5VU4J9U64
+  group: holdout
+  subgroup: null
+  period_end: '2025-12-31'
+  language: en
+  standard: ifrs-full
+  xhtml_url: https://filings.xbrl.org/213800EC6PW5VU4J9U64/2025-12-31/ESEF/FI/0/213800EC6PW5VU4J9U64-2025-12-31-en/reports/213800EC6PW5VU4J9U64-2025-12-31-en.xhtml
+  json_url: https://filings.xbrl.org/213800EC6PW5VU4J9U64/2025-12-31/ESEF/FI/0/213800EC6PW5VU4J9U64-2025-12-31-en.json

@@ -13,6 +13,7 @@ TOLERANCE = 0.005  # +-0.5% of the reference
 UNIT_FACTORS = (1_000, 1_000_000)
 BASE_DIMENSIONS = {"concept", "entity", "period", "unit"}
 METRICS = ["revenue", "ebit", "depreciation_amortisation", "cash", "debt", "shares"]
+REPORT_GROUPS = ("demo", "eval")  # holdout companies stay out of eval/report.md
 
 
 def load_tagged(path: Path, period_end: str) -> dict[str, float]:
@@ -29,6 +30,11 @@ def load_tagged(path: Path, period_end: str) -> dict[str, float]:
         if is_year or dims["period"] == end:
             tagged[dims["concept"]] = float(fact["value"])
     return tagged
+
+
+def report_filings(pinned: list[dict]) -> list[dict]:
+    """The pinned filings whose results go into eval/report.md."""
+    return [e for e in pinned if e["group"] in REPORT_GROUPS]
 
 
 def reference(rule: dict, tagged: dict[str, float]) -> dict | None:
@@ -195,7 +201,7 @@ def main() -> None:
     llm = yaml.safe_load(Path("config/llm.yaml").read_text())
     rows = [
         row
-        for entry in pinned
+        for entry in report_filings(pinned)
         for row in evaluate_company(company_key(entry["company"]), entry["period_end"],
                                     Path("data/raw"), Path("data/verified"), tag_map)
     ]
