@@ -62,13 +62,22 @@ The case that is not determinable is ASM International's debt: the report states
 
 What the result does **not** prove:
 
-- The prompt was tuned on the same cases it is measured on.
+- The 44/44 result is in-sample: the prompt was tuned on the same cases it is measured on. The [hold-out test](#hold-out-test) below is out-of-sample but small (3 companies, 17 checked figures).
 - The sample is small.
 - The headline includes only 1 shares case and 4 debt cases.
 - Passing the quote check shows that a number is printed in the report, not that it is the right line or year.
 
+## Hold-out test
+Three companies not used in tuning, Carlsberg (beverages), Neste (energy) and UPM (forest industry), were run once with prompt v3 frozen; the repository tag `pre-holdout` marks the frozen state. They were chosen on availability of an English ESEF report, not on content. The located text was inspected for layout only and nothing was changed.
+
+- **Tags:** 11/11 figures with a complete tag reference were correct (revenue, EBIT, depreciation and amortisation, cash). Carlsberg's EBIT has no tag reference and is not counted.
+- **Quote check:** all 22 extracted components passed.
+- **Read by hand:** 5 of the 6 figures for shares and debt matched. The miss is UPM's debt: the model returned EUR 3,794 million, the balance sheet total including derivatives (EUR 114 million); the hand-read reference, fixed before the result was known, excludes derivatives (EUR 3,680 million). It is a definition difference, about 0.7% of UPM's enterprise value, not a misread number.
+
+The full results are in [eval/holdout_report.md](eval/holdout_report.md).
+
 ## What it does not do
-- **No independent test.** Versions v2 and v3 were tuned on the cases they are measured on (in-sample). No companies were held back for a fresh test (a hold-out set).
+- **Only a small independent test.** Versions v2 and v3 were tuned on the cases they are measured on, so the 44/44 result is in-sample. The [hold-out test](#hold-out-test) is out-of-sample but small (3 companies, 17 checked figures).
 - **Manual check has one gap.** ASM International's debt cannot be determined exactly from the report.
 - **Debt is a chosen definition.** It means borrowings plus lease liabilities wherever disclosed. For ASM International the non-current lease part comes from a table of future contractual payments, treated here as undiscounted (not reduced to today's value), and cannot be verified against a balance sheet line.
 - **Cash is narrow.** Net debt (debt minus cash) subtracts cash and cash equivalents only, not short-term investments or deposits.
@@ -104,6 +113,7 @@ What the result does **not** prove:
 - **LLM:** large language model, the kind of AI model that reads the report text here.
 - **lease liabilities:** the amount a company owes for assets it rents, such as buildings.
 - **in-sample:** measured on the same cases that were used to improve the method.
+- **hold-out:** companies kept out of tuning and tested once at the end.
 - **equipment:** a subgroup label in the example table; makers of semiconductor manufacturing equipment.
 - **fabless:** a subgroup label in the example table; a company that designs chips but has them made by others.
 - **idm:** a subgroup label in the example table; a company that designs and manufactures its own chips.
