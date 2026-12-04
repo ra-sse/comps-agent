@@ -81,13 +81,13 @@ Borrowings or lease liabilities are not tagged, so the reference may be incomple
 
 Values read by hand from the reports (eval/holdout_manual_reference.yaml), compared as absolute values with ±0.5% tolerance.
 
-**Manual reference accuracy: n/a** (6 not filled)
+**Manual reference accuracy: 5/6 (83%)** (0 not filled)
 
 | company | metric | extracted | manual | result | source |
 | --- | --- | --- | --- | --- | --- |
-| carlsberg | shares | 132,172,000 | – | not filled | – |
-| carlsberg | debt | 70,623,000,000 | – | not filled | – |
-| neste | shares | 768,274,059 | – | not filled | – |
-| neste | debt | 5,183,000,000 | – | not filled | – |
-| upm | shares | 527,324,046 | – | not filled | – |
-| upm | debt | 3,794,000,000 | – | not filled | – |
+| carlsberg | shares | 132,172,000 | 132,172,074 | correct | p. 43 (issued 132,656,806 less treasury 484,732; p. 133 treasury table) |
+| neste | shares | 768,274,059 | 768,274,059 | correct | p. 193 (issued 769,211,058 less treasury 936,999) |
+| upm | shares | 527,324,046 | 527,324,046 | correct | p. 254 (total 527,735,699 less treasury 411,653; p. 256 market cap uses shares excluding treasury) |
+| carlsberg | debt | 70,623,000,000 | 70,623,000,000 | correct | p. 138, section 4.7.1 (gross financial debt: non-current 61,452 + current 9,171 DKKm; lease liabilities 2,303 + 610 included) |
+| neste | debt | 5,183,000,000 | 5,183,000,000 | correct | p. 194, note 21 (interest-bearing non-current 4,713 + current 470 MEUR; lease liabilities 740 + 205 included) |
+| upm | debt | 3,794,000,000 | 3,680,000,000 | wrong | p. 301, note 5.2 (non-current debt 3,638 less derivatives 111 + current debt 156 less derivatives 3; lease liabilities 684 + 88 included; reported total debt 3,794 includes derivatives 114) |

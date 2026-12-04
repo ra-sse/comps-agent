@@ -10,9 +10,9 @@
 # - source: where in the report the value was found, with the line, e.g.
 #   "Balance sheet, p. 112: Non-current borrowings 1,234.5 + Current borrowings 56.7".
 
-- {company: carlsberg, metric: shares, value: null, source: ""}
-- {company: carlsberg, metric: debt, value: null, source: ""}
-- {company: neste, metric: shares, value: null, source: ""}
-- {company: neste, metric: debt, value: null, source: ""}
-- {company: upm, metric: shares, value: null, source: ""}
-- {company: upm, metric: debt, value: null, source: ""}
+- {company: carlsberg, metric: shares, value: 132172074, source: "p. 43 (issued 132,656,806 less treasury 484,732; p. 133 treasury table)"}
+- {company: neste, metric: shares, value: 768274059, source: "p. 193 (issued 769,211,058 less treasury 936,999)"}
+- {company: upm, metric: shares, value: 527324046, source: "p. 254 (total 527,735,699 less treasury 411,653; p. 256 market cap uses shares excluding treasury)"}
+- {company: carlsberg, metric: debt, value: 70623000000, source: "p. 138, section 4.7.1 (gross financial debt: non-current 61,452 + current 9,171 DKKm; lease liabilities 2,303 + 610 included)"}
+- {company: neste, metric: debt, value: 5183000000, source: "p. 194, note 21 (interest-bearing non-current 4,713 + current 470 MEUR; lease liabilities 740 + 205 included)"}
+- {company: upm, metric: debt, value: 3680000000, source: "p. 301, note 5.2 (non-current debt 3,638 less derivatives 111 + current debt 156 less derivatives 3; lease liabilities 684 + 88 included; reported total debt 3,794 includes derivatives 114)"}
