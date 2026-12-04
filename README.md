@@ -72,7 +72,7 @@ Three companies not used in tuning, Carlsberg (beverages), Neste (energy) and UP
 
 - **Tags:** 11/11 figures with a complete tag reference were correct (revenue, EBIT, depreciation and amortisation, cash). Carlsberg's EBIT has no tag reference and is not counted.
 - **Quote check:** all 22 extracted components passed.
-- **Read by hand:** 5 of the 6 figures for shares and debt matched. The miss is UPM's debt: the model returned EUR 3,794 million, the balance sheet total including derivatives (EUR 114 million); the hand-read reference, fixed before the result was known, excludes derivatives (EUR 3,680 million). It is a definition difference, about 0.7% of UPM's enterprise value, not a misread number.
+- **Read by hand:** 5 of the 6 figures for shares and debt matched. The miss is UPM's debt: the model returned EUR 3,794 million, the balance sheet total including derivatives (EUR 114 million); the hand-read reference, fixed before the hold-out report was opened, excludes derivatives (EUR 3,680 million). It is a definition difference, about 0.7% of UPM's enterprise value (EUR 114 million of about EUR 16,150 million; the enterprise value is the market capitalisation of EUR 13,072 million on p. 256 plus debt of EUR 3,794 million on p. 301 less cash of EUR 715 million on p. 261), not a misread number.
 
 The full results are in [eval/holdout_report.md](eval/holdout_report.md).
 
